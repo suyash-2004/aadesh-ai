@@ -15,9 +15,12 @@ DMS = httpx.AsyncClient(base_url=os.getenv("DMS_URL", "http://localhost:8081"), 
 
 async def _call(method: str, path: str, **kw) -> tuple[dict, int]:
     t0 = time.perf_counter()
-    r = await DMS.request(method, path, **kw)
-    r.raise_for_status()
-    return r.json(), int((time.perf_counter() - t0) * 1000)
+    try:  # a failed tool must not kill the live session; the agent speaks the error instead
+        r = await DMS.request(method, path, **kw)
+        data = r.json()
+    except (httpx.HTTPError, ValueError) as e:
+        data = {"ok": False, "error": f"DMS unavailable ({type(e).__name__})"}
+    return data, int((time.perf_counter() - t0) * 1000)
     # TODO(Phase 4): log_event(...) to Firestore and push {"type": "tool", ...} to the rep app
 
 

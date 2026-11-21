@@ -2,8 +2,10 @@
 from dotenv import load_dotenv
 
 load_dotenv()
-import asyncio, os
+import asyncio, os, sys
 from google import genai
+
+sys.stdout.reconfigure(encoding="utf-8")  # Windows console defaults to cp1252; reply is Devanagari
 from google.genai import types
 
 client = genai.Client(vertexai=True,

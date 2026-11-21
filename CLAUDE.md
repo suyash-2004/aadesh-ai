@@ -75,10 +75,12 @@ Env vars: copy `.env.example` to `.env`.
 Today is ~21 Nov; the original plan started 17 Nov, so the schedule is compressed. Gates matter.
 
 - [x] Phase 1 — Idea submitted and shortlisted
-- [ ] Phase 0 — Setup: GCP project, APIs, Firestore, budget alerts, region, smoke test
+- [x] Phase 0 — Setup: GCP project aadesh-ai-515413, APIs, Firestore, budget (aadesh-ai-budget),
+      region asia-south1, smoke test passes, web shell builds
 - [ ] Phase 2 — Mock DMS: seed data, search, rules engine, orders, approvals, tests
 - [ ] Phase 3 — Voice core: browser ↔ voice server ↔ Gemini 3.8 Live, barge-in, latency badge
-      → **Gate 1: voice works on a phone**
+      → **Gate 1: voice works on a phone** — MET 21 Nov (phone via cloudflared tunnel).
+      Left: barge-in timing (~200 ms) not measured; baseline has 8 turns, p90 4.7 s (see README)
 - [ ] Phase 4 — Agent brain: 11 tools, prompt, happy-path orders → **Gate 2: 5/5 orders**
 - [ ] Phase 5 — Exceptions, approvals, confirmation guard, undo, 10 scenarios
 - [ ] Phase 6 — Frontends: rep app, manager console, ops dashboard, /demo layout
