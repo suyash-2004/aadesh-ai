@@ -1,0 +1,102 @@
+# CLAUDE.md — Aadesh AI
+
+Read this first in every session. The full specs are in `docs/PRD.md` (what to build) and
+`docs/BUILD_PLAN.md` (how, phase by phase, with code). Follow them; ask before changing scope.
+
+## What we are building
+
+**Aadesh AI** ("aadesh" = order/instruction in Hindi) is a real-time voice agent for FMCG
+(Fast-Moving Consumer Goods) field sales reps. The rep speaks an order in Hinglish, Tamil-English
+or English at a noisy shop counter. The agent finds the shop and products, checks stock, credit
+and offers, reads the order back (the rep can interrupt and correct it), asks the area manager for
+a one-tap approval if a rule is broken, places the order in a mock DMS (Distributor Management
+System) and confirms by voice.
+
+Hackathon: **Build with Google Gemini** (Hack2skill), **PS 02 — Voice-Driven Agentic Workflow
+Automation**. The idea is **shortlisted**. Prototype + 1–2 min demo video due **6 Dec 2026**.
+
+## Golden rules
+
+1. **Gemini proposes, code decides.** Gemini 3.8 Live handles listening, speaking and choosing
+   tools. Every business rule (stock, credit, overdue, discount, duplicates, anomalies, state
+   changes) lives in plain Python in `dms/rules.py` / `dms/orders.py`. Never put a business rule
+   only in the prompt.
+2. The agent never says "order placed" until `place_order` returns `ok=true` with an order id.
+   `place_order` refuses unless the read-back was confirmed and no approval is pending.
+3. Keep tool results small (only what the agent must speak). They are re-billed every turn.
+4. Never invent data in tools. Synthetic seed data only; no real customer data.
+5. Use model `gemini-3.8-live` (older Live models are shut down). Text agent: `gemini-3.5-flash`.
+   Vertex AI is now called **Gemini Enterprise Agent Platform**; the SDK flag is still
+   `vertexai=True` / `GOOGLE_GENAI_USE_VERTEXAI=TRUE` unless the SDK says otherwise.
+6. If ADK cannot drive a Gemini 3.8 Live feature, fall back to `google-genai`
+   `client.aio.live.connect` and keep the same tool functions.
+7. Small, working steps. Run the relevant tests after each change. Don't refactor unrelated code.
+
+## Architecture (short)
+
+```
+Rep app (React PWA, mic 16 kHz PCM up / 24 kHz PCM down)
+   │ WebSocket  wss://<voice>/ws/{rep_id}/{session_id}
+Voice server (FastAPI + ADK bidi-streaming, Cloud Run)  ──Live API──►  Gemini 3.8 Live
+   │ REST (11 agent tools)
+Mock DMS API (FastAPI, Cloud Run): search, rules engine, orders, approvals, events
+   │
+Firestore (system of record + real-time feed) ──► Manager console, Ops dashboard (React)
+Ops agent (ADK text, gemini-3.5-flash) on Agent Engine, registered in Gemini Enterprise → DMS
+```
+
+## Repo layout
+
+```
+dms/         mock distributor system (FastAPI): models, search, rules, orders, routes, tests
+voice/       voice server (FastAPI + ADK): main (WebSocket bridge), agent, prompt, tools, watcher
+ops_agent/   text ADK agent for Gemini Enterprise
+web/         React app (/rep /manager /ops /demo) — created in Phase 6; worklets already here
+data/        seed.py — synthetic catalogue, shops, reps, stock, schemes, order history
+eval/        scenarios, audio, harness (run.py), mix_noise.py, report
+scripts/     smoke_live.py (Phase 0 check)
+docs/        PRD.md, BUILD_PLAN.md
+```
+
+## Commands
+
+```bash
+uv sync                                   # install Python deps
+uv run python scripts/smoke_live.py       # Phase 0: Gemini 3.8 Live replies in Hindi
+uv run uvicorn dms.main:app --reload --port 8081
+uv run uvicorn voice.main:app --reload --port 8080
+uv run pytest -q
+gcloud emulators firestore start          # local Firestore for tests
+```
+Env vars: copy `.env.example` to `.env`.
+
+## Phases and status (update the checkboxes as you go)
+
+Today is ~21 Nov; the original plan started 17 Nov, so the schedule is compressed. Gates matter.
+
+- [x] Phase 1 — Idea submitted and shortlisted
+- [ ] Phase 0 — Setup: GCP project, APIs, Firestore, budget alerts, region, smoke test
+- [ ] Phase 2 — Mock DMS: seed data, search, rules engine, orders, approvals, tests
+- [ ] Phase 3 — Voice core: browser ↔ voice server ↔ Gemini 3.8 Live, barge-in, latency badge
+      → **Gate 1: voice works on a phone**
+- [ ] Phase 4 — Agent brain: 11 tools, prompt, happy-path orders → **Gate 2: 5/5 orders**
+- [ ] Phase 5 — Exceptions, approvals, confirmation guard, undo, 10 scenarios
+- [ ] Phase 6 — Frontends: rep app, manager console, ops dashboard, /demo layout
+- [ ] Phase 7 — Tamil-English, Hindi numbers/units, noise hardening
+- [ ] Phase 8 — Eval harness + metrics → **Gate 3: every metric measured**
+- [ ] Phase 9 — Deploy (Cloud Run, Firebase Hosting) + Ops agent in Gemini Enterprise
+- [ ] Phase 10 — Demo video, submission, LinkedIn → **Gate 4: submitted by 5 Dec**
+
+Cut list if behind (drop top first): bonus features → dashboard charts → undo → Tamil →
+Gemini Enterprise registration. Never cut: interruption, real backend action, one exception
+with manager approval, latency badge, action log, measured numbers.
+
+## Conventions
+
+- Python 3.12, FastAPI, Pydantic v2, async httpx, `ruff` for lint/format, `pytest`.
+- TypeScript + React + Vite + Tailwind for `web/`.
+- Money in rupees as integers (paise optional later); quantities stored in **boxes**.
+- Spoken unit words: peti/carton/case = carton, dabba/box = box, packet/piece = unit,
+  darjan = 12, aadha 0.5, sawa +0.25, dedh 1.5, paune −0.25, dhai 2.5.
+- Every tool call logs an event (name, args summary, result summary, latency_ms) to Firestore.
+- Secrets only via env / Secret Manager. Never commit `.env` or keys.

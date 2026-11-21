@@ -1,0 +1,31 @@
+[project]
+name = "aadesh-ai"
+version = "0.1.0"
+description = "Aadesh AI: real-time voice order-booking agent for FMCG field sales (Build with Google Gemini, PS 02)"
+requires-python = ">=3.12"
+dependencies = [
+  "google-adk",
+  "google-genai",
+  "fastapi",
+  "uvicorn[standard]",
+  "httpx",
+  "pydantic>=2",
+  "google-cloud-firestore",
+  "rapidfuzz",
+  "jellyfish",
+  "indic-transliteration",
+  "python-dotenv",
+  "numpy",
+  "soundfile",
+  "websockets",
+  "pyyaml",
+]
+
+[dependency-groups]
+dev = ["pytest", "pytest-asyncio", "ruff"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

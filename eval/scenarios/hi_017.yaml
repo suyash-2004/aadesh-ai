@@ -1,0 +1,12 @@
+id: hi_017
+language: hinglish
+noise_db: 10          # null for clean audio
+turns:
+  - audio: audio/hi_017_t1.wav   # "Gupta Kirana ke liye 10 box Parle-G, 8 carton Maggi"
+  - audio: audio/yes_haan.wav    # reply after the agent asks or reads back
+expect:
+  retailer_id: R-014
+  lines:
+    - {sku: PARLEG-70G, boxes: 10}
+    - {sku: MAGGI-70G, boxes: 96}
+  final_status: PLACED
