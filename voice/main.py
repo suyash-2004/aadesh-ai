@@ -55,6 +55,7 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str):
             elif msg.get("text"):
                 data = json.loads(msg["text"])
                 if data["type"] == "text":
+                    tools.rep_turns[session_id] = tools.rep_turns.get(session_id, 0) + 1
                     queue.send_content(types.Content(role="user", parts=[types.Part(text=data["text"])]))
                 elif data["type"] == "latency":
                     log.info("latency session=%s ms=%s", session_id, data["ms"])  # Phase 8: store per session
@@ -65,6 +66,7 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str):
         await websocket.send_text(json.dumps(obj))
 
     tools.clients[session_id] = send  # tools push action-log lines and the draft card here
+    tools.queues[session_id] = queue  # approval watcher speaks into the live session through this
 
     async def downstream():
         async for ev in runner.run_live(user_id=rep_id, session_id=session_id,
@@ -73,6 +75,8 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str):
                 for p in ev.content.parts:
                     if p.inline_data and p.inline_data.data:
                         await websocket.send_bytes(p.inline_data.data)  # 24 kHz PCM
+            if ev.input_transcription and ev.input_transcription.finished:
+                tools.rep_turns[session_id] = tools.rep_turns.get(session_id, 0) + 1
             if ev.input_transcription and ev.input_transcription.text:
                 await send({"type": "transcript", "role": "user", "text": ev.input_transcription.text,
                             "final": bool(ev.input_transcription.finished)})
@@ -95,6 +99,8 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str):
     finally:
         if tools.clients.get(session_id) is send:
             del tools.clients[session_id]
+        if tools.queues.get(session_id) is queue:
+            del tools.queues[session_id]  # stops the approval watcher
         queue.close()
         for t in tasks:
             t.cancel()

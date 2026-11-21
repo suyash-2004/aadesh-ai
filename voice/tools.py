@@ -18,6 +18,10 @@ DMS = httpx.AsyncClient(base_url=os.getenv("DMS_URL", "http://localhost:8081"), 
 
 # session_id -> coroutine that sends a JSON message to that rep app (registered by voice/main.py)
 clients: dict[str, Callable[[dict], Awaitable[None]]] = {}
+# session_id -> number of rep turns so far (voice/main.py bumps it on every final rep utterance or typed text)
+rep_turns: dict[str, int] = {}
+# session_id -> LiveRequestQueue, so the approval watcher can speak into the live session
+queues: dict = {}
 _bg: set[asyncio.Task] = set()
 
 
@@ -31,13 +35,54 @@ async def _call(method: str, path: str, **kw) -> tuple[dict | list, int]:
     return data, int((time.perf_counter() - t0) * 1000)
 
 
-async def _push(ctx: ToolContext, msg: dict) -> None:
-    send = clients.get(ctx.session.id)
-    if send:
+async def _push_to(session_id: str, msg: dict) -> None:
+    if send := clients.get(session_id):
         try:
             await send(msg)
         except Exception:  # rep app gone; the order is safe in the DMS
-            clients.pop(ctx.session.id, None)
+            clients.pop(session_id, None)
+
+
+async def _push(ctx: ToolContext, msg: dict) -> None:
+    await _push_to(ctx.session.id, msg)
+
+
+def _spawn(coro) -> None:
+    task = asyncio.create_task(coro)
+    _bg.add(task)
+    task.add_done_callback(_bg.discard)
+
+
+async def approval_watcher(session_id: str, order_id: str) -> None:
+    """Poll the DMS for the manager's decision and tell the live session, so the agent speaks up unprompted.
+    The DMS places approved orders itself, so nothing is lost if the rep has already left."""
+    data, _ = await _call("GET", "/approvals", params={"order_id": order_id})
+    seen = {a["approval_id"] for a in data if a["status"] != "PENDING"} if isinstance(data, list) else set()
+    while session_id in queues:  # ponytail: 1.5 s poll; a Firestore listener if this ever needs to scale
+        await asyncio.sleep(1.5)
+        data, _ = await _call("GET", "/approvals", params={"order_id": order_id})
+        if not isinstance(data, list):
+            continue
+        for a in data:
+            if a["status"] == "PENDING" or a["approval_id"] in seen:
+                continue
+            seen.add(a["approval_id"])
+            text = (f"[system event] Approval {a['approval_id']} ({a['type']}) {a['status']} by "
+                    f"{a.get('decided_by_name') or a.get('decided_by')}. Note: {a.get('note') or 'none'}. "
+                    f"Order {order_id} status: {a['order_status']}"
+                    + (f", delivery {a['delivery_date']}." if a["order_status"] == "PLACED" else ".")
+                    + (" Tell the rep the note, then offer: a smaller order within the limit, or cash on delivery."
+                       if a["status"] == "REJECTED" else ""))
+            if q := queues.get(session_id):
+                q.send_content(types.Content(role="user", parts=[types.Part(text=text)]))
+            await _push_to(session_id, {"type": "approval", "id": a["approval_id"], "status": a["status"],
+                                        "note": a.get("note", "")})
+            card, _ = await _call("POST", f"/orders/{order_id}/evaluate")
+            await _push_to(session_id, {"type": "order", "order": card})
+            await DMS.post("/events", json={"kind": "approval", "name": f"announced_{a['status'].lower()}",
+                                            "session_id": session_id, "order_id": order_id})
+        if data and all(a["status"] != "PENDING" for a in data):
+            return
 
 
 def _summary(data) -> str:
@@ -62,9 +107,7 @@ async def _run(ctx: ToolContext, name: str, args: dict, method: str, path: str, 
     await _push(ctx, {"type": "tool", "name": name, "status": "ok" if ok else "error", "ms": ms, "summary": summary})
     event = {"kind": "tool_call", "name": name, "session_id": ctx.session.id, "order_id": ctx.state.get("order_id"),
              "args_summary": str(args)[:200], "result_summary": summary, "latency_ms": ms}
-    task = asyncio.create_task(DMS.post("/events", json=event))  # fire-and-forget; don't slow the turn
-    _bg.add(task)
-    task.add_done_callback(_bg.discard)
+    _spawn(DMS.post("/events", json=event))  # fire-and-forget; don't slow the turn
     return data
 
 
@@ -102,8 +145,12 @@ async def start_order(retailer_id: str, tool_context: ToolContext) -> dict:
 async def search_products(query: str, pack_hint: str = "", tool_context: ToolContext = None) -> dict:
     """Find catalogue items for a spoken product name. pack_hint is the spoken pack size if any, e.g. "70 gram".
     If ambiguous=true, ask ONE short question naming the top options (e.g. "Maggi 70 gram ya 280 gram?")."""
-    return await _run(tool_context, "search_products", {"q": query, "pack": pack_hint}, "GET", "/products/search",
+    data = await _run(tool_context, "search_products", {"q": query, "pack": pack_hint}, "GET", "/products/search",
                       params={"q": query, "pack": pack_hint})
+    if data.get("ambiguous"):  # remember the options; set_line refuses them until the rep answers
+        tool_context.state["pending_choice"] = {"skus": [m["sku"] for m in data["matches"]],
+                                                "turn": rep_turns.get(tool_context.session.id, 0)}
+    return data
 
 
 async def set_line(sku: str, quantity: float, unit: str, tool_context: ToolContext) -> dict:
@@ -112,6 +159,10 @@ async def set_line(sku: str, quantity: float, unit: str, tool_context: ToolConte
     Returns the line, stock status (ok, short, out), available boxes, substitutes and issues."""
     if not (order_id := tool_context.state.get("order_id")):
         return _no_order()
+    pending = tool_context.state.get("pending_choice")
+    if pending and sku in pending["skus"] and pending["turn"] == rep_turns.get(tool_context.session.id, 0):
+        # code-level guard: the model picked a pack the rep never chose (seen in a real test: it added all 3)
+        return {"ok": False, "reason": "ASK_REP_FIRST: search was ambiguous; ask which one, then call set_line"}
     data = await _run(tool_context, "set_line", {"sku": sku, "qty": quantity, "unit": unit}, "PUT",
                       f"/orders/{order_id}/lines", json={"sku": sku, "quantity": quantity, "unit": unit})
     data.pop("order", None)
@@ -145,8 +196,10 @@ async def confirm_readback(rep_said: str, tool_context: ToolContext) -> dict:
     data = await _run(tool_context, "confirm_readback", {"rep_said": rep_said}, "POST",
                       f"/orders/{order_id}/confirm", json={"rep_said": rep_said})
     await _push_order(tool_context)
-    if data.get("approvals"):
-        await _push(tool_context, {"type": "approval", "id": data["approvals"][0]["approval_id"], "status": "PENDING"})
+    if data.get("status") == "PENDING_APPROVAL":
+        await _push(tool_context, {"type": "approval", "id": data["approvals"][0]["approval_id"], "status": "PENDING",
+                                   "manager": data["approvals"][0]["manager"]})
+        _spawn(approval_watcher(tool_context.session.id, order_id))
     return data
 
 
@@ -156,7 +209,10 @@ async def request_approval(type: str, reason: str, discount_pct: float = 0, tool
     if not (order_id := tool_context.state.get("order_id")):
         return _no_order()
     body = {"order_id": order_id, "type": type, "reason": reason, "discount_pct": discount_pct or None}
-    return await _run(tool_context, "request_approval", body, "POST", "/approvals", json=body)
+    data = await _run(tool_context, "request_approval", body, "POST", "/approvals", json=body)
+    if data.get("approval_needed"):
+        _spawn(approval_watcher(tool_context.session.id, order_id))
+    return data
 
 
 async def place_order(tool_context: ToolContext) -> dict:

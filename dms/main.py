@@ -34,9 +34,12 @@ def get(d: dict, key: str, what: str):
 
 def product_view(p) -> dict:
     free = svc.free_stock(store, p.sku)
-    return {"sku": p.sku, "name": f"{p.name} {p.pack_size}", "price_per_box": p.ptr,
-            "units_per_box": p.units_per_box, "boxes_per_carton": p.boxes_per_carton,
-            "stock": "out" if free == 0 else "ok" if free >= 10 else "short", "available": free}
+    stock = "out" if free == 0 else "ok" if free >= 10 else "short"
+    view = {"sku": p.sku, "name": f"{p.name} {p.pack_size}", "price_per_box": p.ptr,
+            "units_per_box": p.units_per_box, "boxes_per_carton": p.boxes_per_carton, "stock": stock, "available": free}
+    if stock != "ok":  # so the agent offers the catalogue substitute, not a guess
+        view["substitutes"] = svc.substitutes(store, p.sku)
+    return view
 
 
 @app.get("/health")

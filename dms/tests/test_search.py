@@ -27,6 +27,7 @@ CASES = [
     ("fruity 600 ml", "FROOTI-600ML", False),
     ("good day 200 gram", "GOODDAY-200G", False),
     ("xyz qwerty", None, None),
+    ("bournvita 500 gram", None, None),  # not in catalogue; the pack size alone must not match Vim 500g
 ]
 
 

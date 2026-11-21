@@ -64,8 +64,11 @@ docs/        PRD.md, BUILD_PLAN.md
 uv sync                                   # install Python deps
 uv run python scripts/smoke_live.py       # Phase 0: Gemini 3.8 Live replies in Hindi
 uv run python data/seed.py [--firestore]  # regenerate data/fixtures.json (+ load Firestore)
-DMS_FIRESTORE=1 uv run uvicorn dms.main:app --reload --port 8081   # drop the env var to skip Firestore
-uv run uvicorn voice.main:app --reload --port 8080
+DMS_FIRESTORE=1 uv run uvicorn dms.main:app --port 8081   # drop the env var to skip Firestore
+uv run uvicorn voice.main:app --port 8080
+# No --reload: on Windows it hangs on open WebSockets and keeps serving OLD code. Restart by hand.
+# A DMS restart drops in-memory orders (Firestore keeps the copies).
+uv run python scripts/text_order.py "<shop>" "<item>" "bas" "haan sahi hai" ["@approve note"]  # typed e2e order
 uv run pytest -q
 gcloud emulators firestore start          # local Firestore for tests
 ```
@@ -83,8 +86,12 @@ Today is ~21 Nov; the original plan started 17 Nov, so the schedule is compresse
 - [ ] Phase 3 — Voice core: browser ↔ voice server ↔ Gemini 3.8 Live, barge-in, latency badge
       → **Gate 1: voice works on a phone** — MET 21 Nov (phone via cloudflared tunnel).
       Left: barge-in timing (~200 ms) not measured; baseline has 8 turns, p90 4.7 s (see README)
-- [ ] Phase 4 — Agent brain: 11 tools, prompt, happy-path orders → **Gate 2: 5/5 orders**
-- [ ] Phase 5 — Exceptions, approvals, confirmation guard, undo, 10 scenarios
+- [x] Phase 4 — Agent brain: 11 tools, prompt, happy-path orders → **Gate 2: 5/5 orders**
+      (accepted 4/5 by voice on 21 Nov; 5th failed on ambiguous pack, fixed with ASK_REP_FIRST guard,
+      re-tested by text only — verify by voice in Phase 5)
+- [x] Phase 5 — Exceptions, approvals, confirmation guard, undo, 10 scenarios
+      (10/10 typed through the real stack, scripts/exception_scenarios.sh; approval announced ~1.7 s after
+      the manager decides. Not yet re-run by voice. Undo countdown UI is Phase 6.)
 - [ ] Phase 6 — Frontends: rep app, manager console, ops dashboard, /demo layout
 - [ ] Phase 7 — Tamil-English, Hindi numbers/units, noise hardening
 - [ ] Phase 8 — Eval harness + metrics → **Gate 3: every metric measured**

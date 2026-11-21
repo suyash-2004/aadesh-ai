@@ -49,7 +49,7 @@ def score(query: str, prepared: dict) -> float:
     if jellyfish.metaphone(q.split()[0]) in prepared["sounds"]:
         best += 8  # sounds alike
     want = pack_key(query)
-    if want and prepared["pack"]:
+    if want and prepared["pack"] and best >= RULES.match_min_score:  # pack can't rescue a wrong name
         best += 10 if want == prepared["pack"] else -15
     return float(best)
 
