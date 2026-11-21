@@ -1,19 +1,27 @@
 """The 11 agent tools. Each is a thin async wrapper over the mock DMS REST API.
 
-ADK builds tool declarations from type hints + docstrings, so keep docstrings clear.
-Shared state (order_id, retailer_id) lives in tool_context.state. Return only what the agent
-must speak. Spec: docs/PRD.md → Agent tools; implementation notes: docs/BUILD_PLAN.md → Phase 4/5.
+ADK builds tool declarations from type hints + docstrings, so keep docstrings clear. Shared state
+(order_id, retailer_id) lives in tool_context.state. Return only what the agent must speak: results are
+re-billed every turn. Every call is timed, logged to the DMS events log (mirrored to Firestore) and pushed
+to the rep app as an action-log line; order changes also push the draft card.
 """
+import asyncio
 import os
 import time
+from collections.abc import Awaitable, Callable
 
 import httpx
-from google.adk.tools import ToolContext
+from google.adk.tools import FunctionTool, ToolContext
+from google.genai import types
 
 DMS = httpx.AsyncClient(base_url=os.getenv("DMS_URL", "http://localhost:8081"), timeout=3.0)
 
+# session_id -> coroutine that sends a JSON message to that rep app (registered by voice/main.py)
+clients: dict[str, Callable[[dict], Awaitable[None]]] = {}
+_bg: set[asyncio.Task] = set()
 
-async def _call(method: str, path: str, **kw) -> tuple[dict, int]:
+
+async def _call(method: str, path: str, **kw) -> tuple[dict | list, int]:
     t0 = time.perf_counter()
     try:  # a failed tool must not kill the live session; the agent speaks the error instead
         r = await DMS.request(method, path, **kw)
@@ -21,77 +29,173 @@ async def _call(method: str, path: str, **kw) -> tuple[dict, int]:
     except (httpx.HTTPError, ValueError) as e:
         data = {"ok": False, "error": f"DMS unavailable ({type(e).__name__})"}
     return data, int((time.perf_counter() - t0) * 1000)
-    # TODO(Phase 4): log_event(...) to Firestore and push {"type": "tool", ...} to the rep app
 
 
-async def find_retailer(query: str, tool_context: ToolContext) -> dict:
-    """Find a shop from spoken words: shop name, owner name or area. Returns up to 3 matches."""
-    data, _ = await _call("GET", "/retailers/search", params={"q": query})
+async def _push(ctx: ToolContext, msg: dict) -> None:
+    send = clients.get(ctx.session.id)
+    if send:
+        try:
+            await send(msg)
+        except Exception:  # rep app gone; the order is safe in the DMS
+            clients.pop(ctx.session.id, None)
+
+
+def _summary(data) -> str:
+    if isinstance(data, list):
+        return f"{len(data)} items"
+    if data.get("ok") is False:
+        return str(data.get("reason") or data.get("error"))
+    if "matches" in data:
+        top = data["matches"][0]["name"] if data["matches"] else "none"
+        return f"{len(data['matches'])} matches, top {top}" + (" (ambiguous)" if data.get("ambiguous") else "")
+    if "line" in data:
+        return f"{data['line']['qty']} {data['line']['name']}, stock {data['stock']}"
+    if "status" in data:
+        return f"{data['status']}" + (f", Rs {data['total']}" if "total" in data else "")
+    return ", ".join(list(data)[:4])
+
+
+async def _run(ctx: ToolContext, name: str, args: dict, method: str, path: str, **kw):
+    data, ms = await _call(method, path, **kw)
+    ok = not (isinstance(data, dict) and data.get("ok") is False)
+    summary = _summary(data)
+    await _push(ctx, {"type": "tool", "name": name, "status": "ok" if ok else "error", "ms": ms, "summary": summary})
+    event = {"kind": "tool_call", "name": name, "session_id": ctx.session.id, "order_id": ctx.state.get("order_id"),
+             "args_summary": str(args)[:200], "result_summary": summary, "latency_ms": ms}
+    task = asyncio.create_task(DMS.post("/events", json=event))  # fire-and-forget; don't slow the turn
+    _bg.add(task)
+    task.add_done_callback(_bg.discard)
     return data
 
 
+async def _push_order(ctx: ToolContext) -> None:
+    if order_id := ctx.state.get("order_id"):
+        card, _ = await _call("POST", f"/orders/{order_id}/evaluate")
+        await _push(ctx, {"type": "order", "order": card})
+
+
+def _no_order() -> dict:
+    return {"ok": False, "reason": "NO_ORDER_STARTED: find the shop and call start_order first"}
+
+
+# ---------- tools ----------
+
+async def find_retailer(query: str, tool_context: ToolContext) -> dict:
+    """Find a shop from spoken words: shop name, owner name or area. Returns up to 3 matches.
+    If ambiguous=true, ask which one, naming the area."""
+    return await _run(tool_context, "find_retailer", {"q": query}, "GET", "/retailers/search", params={"q": query})
+
+
 async def start_order(retailer_id: str, tool_context: ToolContext) -> dict:
-    """Open or resume the draft order for a shop. Returns order_id, balance, credit limit, usual items."""
-    data, _ = await _call("POST", "/orders", json={"retailer_id": retailer_id,
-                                                  "rep_id": tool_context.state.get("rep_id")})
-    tool_context.state["order_id"] = data["order_id"]
-    tool_context.state["retailer_id"] = retailer_id
+    """Open (or resume) the draft order for a shop. Returns order_id, balance, credit limit, flags
+    (OVERDUE, NEAR_CREDIT_LIMIT) and the shop's usual items."""
+    data = await _run(tool_context, "start_order", {"retailer_id": retailer_id}, "POST", "/orders",
+                      json={"retailer_id": retailer_id, "rep_id": tool_context.state.get("rep_id", "rep1"),
+                            "session_id": tool_context.session.id})
+    if "order_id" in data:
+        tool_context.state["order_id"] = data["order_id"]
+        tool_context.state["retailer_id"] = retailer_id
+        await _push_order(tool_context)
     return data
 
 
 async def search_products(query: str, pack_hint: str = "", tool_context: ToolContext = None) -> dict:
-    """Find catalogue items for a spoken product name. If ambiguous=true, ask ONE short question."""
-    data, _ = await _call("GET", "/products/search", params={"q": query, "pack": pack_hint})
-    return data
+    """Find catalogue items for a spoken product name. pack_hint is the spoken pack size if any, e.g. "70 gram".
+    If ambiguous=true, ask ONE short question naming the top options (e.g. "Maggi 70 gram ya 280 gram?")."""
+    return await _run(tool_context, "search_products", {"q": query, "pack": pack_hint}, "GET", "/products/search",
+                      params={"q": query, "pack": pack_hint})
 
 
 async def set_line(sku: str, quantity: float, unit: str, tool_context: ToolContext) -> dict:
-    """Add a product line or change its quantity. unit is one of: carton, box, piece.
-    Use the sku from search_products. Returns the line, stock status (ok/short/out), substitutes, issues."""
-    data, _ = await _call("PUT", f"/orders/{tool_context.state['order_id']}/lines",
-                          json={"sku": sku, "quantity": quantity, "unit": unit})
-    return {k: data.get(k) for k in ("line", "stock", "substitutes", "issues")}
+    """Add a product line to the current order, or change its quantity (corrections replace the line).
+    unit is one of: carton, box, piece. quantity in digits. Use the sku returned by search_products.
+    Returns the line, stock status (ok, short, out), available boxes, substitutes and issues."""
+    if not (order_id := tool_context.state.get("order_id")):
+        return _no_order()
+    data = await _run(tool_context, "set_line", {"sku": sku, "qty": quantity, "unit": unit}, "PUT",
+                      f"/orders/{order_id}/lines", json={"sku": sku, "quantity": quantity, "unit": unit})
+    data.pop("order", None)
+    await _push_order(tool_context)
+    return data
 
 
 async def remove_line(sku: str, tool_context: ToolContext) -> dict:
     """Remove a product line from the current order."""
-    data, _ = await _call("DELETE", f"/orders/{tool_context.state['order_id']}/lines/{sku}")
+    if not (order_id := tool_context.state.get("order_id")):
+        return _no_order()
+    data = await _run(tool_context, "remove_line", {"sku": sku}, "DELETE", f"/orders/{order_id}/lines/{sku}")
+    data.pop("order", None)
+    await _push_order(tool_context)
     return data
 
 
 async def get_order_summary(tool_context: ToolContext) -> dict:
-    """Get the read-back summary (lines, totals, offers, delivery date) and any rule issues."""
-    data, _ = await _call("POST", f"/orders/{tool_context.state['order_id']}/evaluate")
-    return data
+    """Get the read-back summary (shop, lines with qty, totals, offers, delivery date) and every rule issue.
+    Call this when the rep says the order is complete, then read it back briefly."""
+    if not (order_id := tool_context.state.get("order_id")):
+        return _no_order()
+    return await _run(tool_context, "get_order_summary", {}, "POST", f"/orders/{order_id}/evaluate")
 
 
 async def confirm_readback(rep_said: str, tool_context: ToolContext) -> dict:
-    """Record the rep's exact confirmation words after the read-back. Returns READY or PENDING_APPROVAL."""
-    data, _ = await _call("POST", f"/orders/{tool_context.state['order_id']}/confirm", json={"rep_said": rep_said})
+    """Record the rep's confirmation after the read-back. rep_said = the rep's exact words.
+    Returns status READY (then call place_order) or PENDING_APPROVAL (manager asked), or a refusal reason."""
+    if not (order_id := tool_context.state.get("order_id")):
+        return _no_order()
+    data = await _run(tool_context, "confirm_readback", {"rep_said": rep_said}, "POST",
+                      f"/orders/{order_id}/confirm", json={"rep_said": rep_said})
+    await _push_order(tool_context)
+    if data.get("approvals"):
+        await _push(tool_context, {"type": "approval", "id": data["approvals"][0]["approval_id"], "status": "PENDING"})
     return data
 
 
-async def request_approval(type: str, reason: str, tool_context: ToolContext) -> dict:
-    """Raise an approval request to the area manager. type: CREDIT_LIMIT, OVERDUE or DISCOUNT."""
-    data, _ = await _call("POST", "/approvals", json={"order_id": tool_context.state["order_id"],
-                                                      "type": type, "reason": reason})
-    return data
+async def request_approval(type: str, reason: str, discount_pct: float = 0, tool_context: ToolContext = None) -> dict:
+    """Ask the area manager to approve. type: CREDIT_LIMIT, OVERDUE or DISCOUNT (with discount_pct).
+    Credit and overdue approvals are raised automatically by confirm_readback; use this mainly for discounts."""
+    if not (order_id := tool_context.state.get("order_id")):
+        return _no_order()
+    body = {"order_id": order_id, "type": type, "reason": reason, "discount_pct": discount_pct or None}
+    return await _run(tool_context, "request_approval", body, "POST", "/approvals", json=body)
 
 
 async def place_order(tool_context: ToolContext) -> dict:
-    """Place the current order. Only works after the rep confirmed the read-back and no approval is
-    pending. Never tell the rep the order is placed unless this returns ok=true with an order_id."""
-    data, _ = await _call("POST", f"/orders/{tool_context.state['order_id']}/place")
+    """Place the current order. Only works after confirm_readback returned READY. Never tell the rep the order
+    is placed unless this returns ok=true with an order_id. Then say the order id and delivery date."""
+    if not (order_id := tool_context.state.get("order_id")):
+        return _no_order()
+    data = await _run(tool_context, "place_order", {}, "POST", f"/orders/{order_id}/place")
+    if data.get("ok"):
+        tool_context.state["last_placed_order_id"] = order_id
+    await _push_order(tool_context)
     return data
 
 
-async def cancel_order(order_id: str, rep_said: str, tool_context: ToolContext) -> dict:
-    """Undo a placed order within 2 minutes, after the rep clearly asks for it."""
-    data, _ = await _call("POST", f"/orders/{order_id}/cancel", json={"rep_said": rep_said})
+async def cancel_order(rep_said: str, order_id: str = "", tool_context: ToolContext = None) -> dict:
+    """Undo a placed order within 2 minutes, only after the rep clearly asks. rep_said = the rep's exact words.
+    order_id defaults to the order just placed."""
+    order_id = order_id or tool_context.state.get("last_placed_order_id", "")
+    if not order_id:
+        return {"ok": False, "reason": "NO_PLACED_ORDER"}
+    data = await _run(tool_context, "cancel_order", {"order_id": order_id, "rep_said": rep_said}, "POST",
+                      f"/orders/{order_id}/cancel", json={"rep_said": rep_said})
+    await _push_order(tool_context)
     return data
 
 
 async def suggest_usual_items(retailer_id: str, tool_context: ToolContext) -> dict:
     """Suggest up to 3 items this shop usually buys, with usual quantity."""
-    data, _ = await _call("GET", f"/retailers/{retailer_id}")
-    return {"usual_items": data.get("usual_items", [])[:3]}
+    data = await _run(tool_context, "suggest_usual_items", {"retailer_id": retailer_id}, "GET",
+                      f"/retailers/{retailer_id}")
+    return {"usual_items": data.get("usual_items", [])[:3]} if "usual_items" in data else data
+
+
+def blocking(fn) -> FunctionTool:
+    """Gemini 3.8 Live runs tools non-blocking by default; order tools must finish before the agent speaks."""
+    tool = FunctionTool(fn)
+    tool.behavior = types.Behavior.BLOCKING
+    return tool
+
+
+ALL = [blocking(f) for f in (find_retailer, start_order, search_products, set_line, remove_line, get_order_summary,
+                             confirm_readback, request_approval, place_order, cancel_order, suggest_usual_items)]

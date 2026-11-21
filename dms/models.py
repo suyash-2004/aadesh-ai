@@ -1,5 +1,5 @@
 """Pydantic models for the mock DMS (Distributor Management System). See docs/PRD.md → Data model."""
-from datetime import datetime
+from datetime import UTC, datetime
 from enum import Enum
 from typing import Literal
 
@@ -65,7 +65,9 @@ class OrderLine(BaseModel):
     sku: str
     boxes: int
     unit_price: int
-    scheme_benefit: int = 0
+    scheme_benefit: int = 0  # rupees off from percent schemes
+    free_boxes: int = 0  # from free-goods schemes
+    offer: str | None = None
     line_total: int
     substituted_from: str | None = None
 
@@ -91,7 +93,7 @@ class Order(BaseModel):
     readback_confirmed: bool = False
     approval_ids: list[str] = []
     delivery_date: str | None = None
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     placed_at: datetime | None = None
     cancel_until: datetime | None = None
 
@@ -105,5 +107,6 @@ class Approval(BaseModel):
     assigned_to: str
     status: Literal["PENDING", "APPROVED", "REJECTED"] = "PENDING"
     note: str = ""
-    created_at: datetime = Field(default_factory=datetime.utcnow)
+    decided_by: str | None = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     decided_at: datetime | None = None

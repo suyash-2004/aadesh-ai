@@ -63,7 +63,8 @@ docs/        PRD.md, BUILD_PLAN.md
 ```bash
 uv sync                                   # install Python deps
 uv run python scripts/smoke_live.py       # Phase 0: Gemini 3.8 Live replies in Hindi
-uv run uvicorn dms.main:app --reload --port 8081
+uv run python data/seed.py [--firestore]  # regenerate data/fixtures.json (+ load Firestore)
+DMS_FIRESTORE=1 uv run uvicorn dms.main:app --reload --port 8081   # drop the env var to skip Firestore
 uv run uvicorn voice.main:app --reload --port 8080
 uv run pytest -q
 gcloud emulators firestore start          # local Firestore for tests
@@ -77,7 +78,8 @@ Today is ~21 Nov; the original plan started 17 Nov, so the schedule is compresse
 - [x] Phase 1 — Idea submitted and shortlisted
 - [x] Phase 0 — Setup: GCP project aadesh-ai-515413, APIs, Firestore, budget (aadesh-ai-budget),
       region asia-south1, smoke test passes, web shell builds
-- [ ] Phase 2 — Mock DMS: seed data, search, rules engine, orders, approvals, tests
+- [x] Phase 2 — Mock DMS: seed data, search, rules engine, orders, approvals, tests
+      (in-memory store from data/fixtures.json, mirrored to Firestore with DMS_FIRESTORE=1; p95 4 ms local)
 - [ ] Phase 3 — Voice core: browser ↔ voice server ↔ Gemini 3.8 Live, barge-in, latency badge
       → **Gate 1: voice works on a phone** — MET 21 Nov (phone via cloudflared tunnel).
       Left: barge-in timing (~200 ms) not measured; baseline has 8 turns, p90 4.7 s (see README)

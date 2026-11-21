@@ -1,6 +1,12 @@
 import { useRef, useState } from "react";
 
 export type Caption = { role: "user" | "agent"; text: string; final: boolean };
+export type ToolLog = { name: string; status: string; ms: number; summary: string };
+export type OrderLine = { sku: string; name: string; qty: string; line_total: number; free_boxes: number; offer: string | null };
+export type OrderCard = {
+  order_id: string; status: string; shop: string; lines: OrderLine[]; total: number; delivery_date: string;
+  issues: { code: string; severity: string; data: Record<string, unknown> }[];
+};
 type Status = "idle" | "connecting" | "live" | "reconnecting";
 
 const SILENCE_RMS = 0.015; // ponytail: fixed loudness gate; tune per phone/noise in Phase 7
@@ -11,6 +17,8 @@ export function useVoiceSession(repId = "rep1") {
   const [captions, setCaptions] = useState<Caption[]>([]);
   const [latencyMs, setLatencyMs] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [order, setOrder] = useState<OrderCard | null>(null);
+  const [toolLog, setToolLog] = useState<ToolLog[]>([]);
   const r = useRef<{
     ws?: WebSocket; mic?: MediaStream; capCtx?: AudioContext; playCtx?: AudioContext; player?: AudioWorkletNode;
     sessionId: string; ended: boolean; speaking: boolean; lastLoud: number; speechEnd: number | null;
@@ -48,6 +56,8 @@ export function useVoiceSession(repId = "rep1") {
       const m = JSON.parse(e.data);
       if (m.type === "transcript") addCaption({ role: m.role, text: m.text, final: m.final });
       else if (m.type === "interrupted") s.player?.port.postMessage("clear");
+      else if (m.type === "order") setOrder(m.order);
+      else if (m.type === "tool") setToolLog((l) => [...l.slice(-19), m]);
     };
     ws.onclose = () => {
       if (s.ended) return;
@@ -63,6 +73,8 @@ export function useVoiceSession(repId = "rep1") {
     s.sessionId = Date.now().toString(36);
     setStatus("connecting");
     setCaptions([]);
+    setOrder(null);
+    setToolLog([]);
 
     s.playCtx = new AudioContext({ sampleRate: 24000 });
     await s.playCtx.audioWorklet.addModule("/worklets/pcm-player.js");
@@ -116,5 +128,5 @@ export function useVoiceSession(repId = "rep1") {
     addCaption({ role: "user", text, final: true });
   }
 
-  return { status, captions, latencyMs, error, start, stop, sendText };
+  return { status, captions, latencyMs, error, order, toolLog, start, stop, sendText };
 }

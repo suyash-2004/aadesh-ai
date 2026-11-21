@@ -10,6 +10,7 @@ from google.adk.sessions import InMemorySessionService
 from google.adk.agents.live_request_queue import LiveRequestQueue
 from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.genai import types
+from . import tools
 from .agent import root_agent
 
 log = logging.getLogger("voice")
@@ -63,6 +64,8 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str):
     async def send(obj: dict):
         await websocket.send_text(json.dumps(obj))
 
+    tools.clients[session_id] = send  # tools push action-log lines and the draft card here
+
     async def downstream():
         async for ev in runner.run_live(user_id=rep_id, session_id=session_id,
                                         live_request_queue=queue, run_config=RUN_CONFIG):
@@ -90,6 +93,8 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str):
             if t.exception():
                 log.error("session %s ended with error", session_id, exc_info=t.exception())
     finally:
+        if tools.clients.get(session_id) is send:
+            del tools.clients[session_id]
         queue.close()
         for t in tasks:
             t.cancel()

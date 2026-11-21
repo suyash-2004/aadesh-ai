@@ -10,7 +10,7 @@ class Rules(BaseModel):
     duplicate_window_hours: int = 24
     duplicate_overlap: float = 0.7
     undo_minutes: int = 2
-    match_min_score: float = 60
+    match_min_score: float = 65  # PRD said 60; WRatio gives random words ~60 against short aliases
     match_ambiguous_gap: float = 10
     match_confident_score: float = 75
 

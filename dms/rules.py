@@ -41,7 +41,18 @@ def anomaly_rule(sku: str, boxes: int, boxes_per_carton: int, usual_boxes: float
     return None
 
 
-def order_level_issues(order: Order, retailer: Retailer) -> list[Issue]:
+def duplicate_rule(order: Order, recent: list[Order]) -> Issue | None:
+    """recent: the same shop's PLACED orders inside the duplicate window."""
+    skus = {line.sku for line in order.lines}
+    for other in recent:
+        overlap = len(skus & {line.sku for line in other.lines}) / len(skus) if skus else 0
+        if overlap >= RULES.duplicate_overlap:
+            return Issue(code="DUPLICATE", severity="CONFIRM",
+                         data={"order_id": other.order_id, "overlap_pct": round(overlap * 100)})
+    return None
+
+
+def order_level_issues(order: Order, retailer: Retailer, recent: list[Order]) -> list[Issue]:
     """Checks run at read-back / confirmation time. Line-level checks run in orders.set_line()."""
-    return [i for i in (credit_rule(order, retailer), overdue_rule(retailer), discount_rule(order)) if i]
-    # TODO(Phase 5): duplicate_rule against recent orders of the same retailer
+    checks = (credit_rule(order, retailer), overdue_rule(retailer), discount_rule(order), duplicate_rule(order, recent))
+    return [i for i in checks if i]

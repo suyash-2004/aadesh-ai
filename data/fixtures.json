@@ -1,0 +1,5420 @@
+{
+ "products": [
+  {
+   "sku": "PARLEG-70G",
+   "brand": "Parle",
+   "name": "Parle-G",
+   "category": "biscuits",
+   "pack_size": "70g",
+   "units_per_box": 12,
+   "boxes_per_carton": 24,
+   "mrp": 10,
+   "ptr": 98,
+   "aliases": [
+    "parle g",
+    "parle ji",
+    "parley g",
+    "parleg",
+    "पारले जी",
+    "பார்லே ஜி"
+   ],
+   "substitute_skus": [
+    "MONACO-75G",
+    "GOODDAY-60G"
+   ]
+  },
+  {
+   "sku": "PARLEG-250G",
+   "brand": "Parle",
+   "name": "Parle-G",
+   "category": "biscuits",
+   "pack_size": "250g",
+   "units_per_box": 6,
+   "boxes_per_carton": 12,
+   "mrp": 30,
+   "ptr": 148,
+   "aliases": [
+    "parle g",
+    "parle ji",
+    "parley g",
+    "parleg",
+    "पारले जी",
+    "பார்லே ஜி"
+   ],
+   "substitute_skus": [
+    "MONACO-200G",
+    "BOURBON-150G"
+   ]
+  },
+  {
+   "sku": "PARLEG-800G",
+   "brand": "Parle",
+   "name": "Parle-G",
+   "category": "biscuits",
+   "pack_size": "800g",
+   "units_per_box": 4,
+   "boxes_per_carton": 6,
+   "mrp": 90,
+   "ptr": 295,
+   "aliases": [
+    "parle g",
+    "parle ji",
+    "parley g",
+    "parleg",
+    "पारले जी",
+    "பார்லே ஜி"
+   ],
+   "substitute_skus": [
+    "HIDESEEK-100G",
+    "HIDESEEK-200G"
+   ]
+  },
+  {
+   "sku": "MONACO-75G",
+   "brand": "Parle",
+   "name": "Monaco",
+   "category": "biscuits",
+   "pack_size": "75g",
+   "units_per_box": 12,
+   "boxes_per_carton": 24,
+   "mrp": 10,
+   "ptr": 98,
+   "aliases": [
+    "monaco",
+    "monako",
+    "मोनाको",
+    "மொனாக்கோ"
+   ],
+   "substitute_skus": [
+    "PARLEG-70G",
+    "GOODDAY-60G"
+   ]
+  },
+  {
+   "sku": "MONACO-200G",
+   "brand": "Parle",
+   "name": "Monaco",
+   "category": "biscuits",
+   "pack_size": "200g",
+   "units_per_box": 6,
+   "boxes_per_carton": 12,
+   "mrp": 30,
+   "ptr": 148,
+   "aliases": [
+    "monaco",
+    "monako",
+    "मोनाको",
+    "மொனாக்கோ"
+   ],
+   "substitute_skus": [
+    "PARLEG-250G",
+    "BOURBON-150G"
+   ]
+  },
+  {
+   "sku": "GOODDAY-60G",
+   "brand": "Britannia",
+   "name": "Good Day",
+   "category": "biscuits",
+   "pack_size": "60g",
+   "units_per_box": 12,
+   "boxes_per_carton": 24,
+   "mrp": 10,
+   "ptr": 98,
+   "aliases": [
+    "good day",
+    "gud day",
+    "गुड डे",
+    "குட் டே"
+   ],
+   "substitute_skus": [
+    "BOURBON-60G",
+    "KRACKJACK-60G"
+   ]
+  },
+  {
+   "sku": "GOODDAY-200G",
+   "brand": "Britannia",
+   "name": "Good Day",
+   "category": "biscuits",
+   "pack_size": "200g",
+   "units_per_box": 6,
+   "boxes_per_carton": 12,
+   "mrp": 35,
+   "ptr": 172,
+   "aliases": [
+    "good day",
+    "gud day",
+    "गुड डे",
+    "குட் டே"
+   ],
+   "substitute_skus": [
+    "KRACKJACK-200G",
+    "MONACO-200G"
+   ]
+  },
+  {
+   "sku": "GOODDAY-600G",
+   "brand": "Britannia",
+   "name": "Good Day",
+   "category": "biscuits",
+   "pack_size": "600g",
+   "units_per_box": 4,
+   "boxes_per_carton": 6,
+   "mrp": 100,
+   "ptr": 328,
+   "aliases": [
+    "good day",
+    "gud day",
+    "गुड डे",
+    "குட் டே"
+   ],
+   "substitute_skus": [
+    "PARLEG-800G",
+    "HIDESEEK-100G"
+   ]
+  },
+  {
+   "sku": "MARIE-120G",
+   "brand": "Britannia",
+   "name": "Marie Gold",
+   "category": "biscuits",
+   "pack_size": "120g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 20,
+   "ptr": 197,
+   "aliases": [
+    "marie gold",
+    "mari gold",
+    "मैरी गोल्ड",
+    "மேரி கோல்ட்"
+   ],
+   "substitute_skus": [
+    "GOODDAY-200G",
+    "KRACKJACK-200G"
+   ]
+  },
+  {
+   "sku": "MARIE-250G",
+   "brand": "Britannia",
+   "name": "Marie Gold",
+   "category": "biscuits",
+   "pack_size": "250g",
+   "units_per_box": 6,
+   "boxes_per_carton": 12,
+   "mrp": 40,
+   "ptr": 197,
+   "aliases": [
+    "marie gold",
+    "mari gold",
+    "मैरी गोल्ड",
+    "மேரி கோல்ட்"
+   ],
+   "substitute_skus": [
+    "GOODDAY-200G",
+    "KRACKJACK-200G"
+   ]
+  },
+  {
+   "sku": "BOURBON-60G",
+   "brand": "Britannia",
+   "name": "Bourbon",
+   "category": "biscuits",
+   "pack_size": "60g",
+   "units_per_box": 12,
+   "boxes_per_carton": 24,
+   "mrp": 10,
+   "ptr": 98,
+   "aliases": [
+    "bourbon",
+    "borbon",
+    "बोरबॉन",
+    "போர்பன்"
+   ],
+   "substitute_skus": [
+    "GOODDAY-60G",
+    "KRACKJACK-60G"
+   ]
+  },
+  {
+   "sku": "BOURBON-150G",
+   "brand": "Britannia",
+   "name": "Bourbon",
+   "category": "biscuits",
+   "pack_size": "150g",
+   "units_per_box": 6,
+   "boxes_per_carton": 12,
+   "mrp": 30,
+   "ptr": 148,
+   "aliases": [
+    "bourbon",
+    "borbon",
+    "बोरबॉन",
+    "போர்பன்"
+   ],
+   "substitute_skus": [
+    "PARLEG-250G",
+    "MONACO-200G"
+   ]
+  },
+  {
+   "sku": "DARKFAN-75G",
+   "brand": "Sunfeast",
+   "name": "Dark Fantasy",
+   "category": "biscuits",
+   "pack_size": "75g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "dark fantasy",
+    "dark fantacy",
+    "डार्क फैंटसी"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "DARKFAN-300G",
+   "brand": "Sunfeast",
+   "name": "Dark Fantasy",
+   "category": "biscuits",
+   "pack_size": "300g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 150,
+   "ptr": 738,
+   "aliases": [
+    "dark fantasy",
+    "dark fantacy",
+    "डार्क फैंटसी"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "HIDESEEK-100G",
+   "brand": "Parle",
+   "name": "Hide & Seek",
+   "category": "biscuits",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 30,
+   "ptr": 295,
+   "aliases": [
+    "hide and seek",
+    "hide n seek",
+    "हाइड एंड सीक"
+   ],
+   "substitute_skus": [
+    "PARLEG-800G",
+    "GOODDAY-600G"
+   ]
+  },
+  {
+   "sku": "HIDESEEK-200G",
+   "brand": "Parle",
+   "name": "Hide & Seek",
+   "category": "biscuits",
+   "pack_size": "200g",
+   "units_per_box": 6,
+   "boxes_per_carton": 12,
+   "mrp": 60,
+   "ptr": 295,
+   "aliases": [
+    "hide and seek",
+    "hide n seek",
+    "हाइड एंड सीक"
+   ],
+   "substitute_skus": [
+    "PARLEG-800G",
+    "GOODDAY-600G"
+   ]
+  },
+  {
+   "sku": "KRACKJACK-60G",
+   "brand": "Parle",
+   "name": "Krackjack",
+   "category": "biscuits",
+   "pack_size": "60g",
+   "units_per_box": 12,
+   "boxes_per_carton": 24,
+   "mrp": 10,
+   "ptr": 98,
+   "aliases": [
+    "krackjack",
+    "crack jack",
+    "क्रैकजैक"
+   ],
+   "substitute_skus": [
+    "GOODDAY-60G",
+    "BOURBON-60G"
+   ]
+  },
+  {
+   "sku": "KRACKJACK-200G",
+   "brand": "Parle",
+   "name": "Krackjack",
+   "category": "biscuits",
+   "pack_size": "200g",
+   "units_per_box": 6,
+   "boxes_per_carton": 12,
+   "mrp": 35,
+   "ptr": 172,
+   "aliases": [
+    "krackjack",
+    "crack jack",
+    "क्रैकजैक"
+   ],
+   "substitute_skus": [
+    "GOODDAY-200G",
+    "MONACO-200G"
+   ]
+  },
+  {
+   "sku": "MAGGI-70G",
+   "brand": "Nestle",
+   "name": "Maggi Masala Noodles",
+   "category": "noodles",
+   "pack_size": "70g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 14,
+   "ptr": 138,
+   "aliases": [
+    "maggi",
+    "megi",
+    "maagi",
+    "magi",
+    "मैगी",
+    "மேகி"
+   ],
+   "substitute_skus": [
+    "YIPPEE-70G",
+    "TOPRAMEN-70G"
+   ]
+  },
+  {
+   "sku": "MAGGI-140G",
+   "brand": "Nestle",
+   "name": "Maggi Masala Noodles",
+   "category": "noodles",
+   "pack_size": "140g",
+   "units_per_box": 6,
+   "boxes_per_carton": 12,
+   "mrp": 28,
+   "ptr": 138,
+   "aliases": [
+    "maggi",
+    "megi",
+    "maagi",
+    "magi",
+    "मैगी",
+    "மேகி"
+   ],
+   "substitute_skus": [
+    "YIPPEE-70G",
+    "TOPRAMEN-70G"
+   ]
+  },
+  {
+   "sku": "MAGGI-280G",
+   "brand": "Nestle",
+   "name": "Maggi Masala Noodles",
+   "category": "noodles",
+   "pack_size": "280g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 56,
+   "ptr": 276,
+   "aliases": [
+    "maggi",
+    "megi",
+    "maagi",
+    "magi",
+    "मैगी",
+    "மேகி"
+   ],
+   "substitute_skus": [
+    "TOPRAMEN-280G",
+    "YIPPEE-240G"
+   ]
+  },
+  {
+   "sku": "YIPPEE-70G",
+   "brand": "Sunfeast",
+   "name": "Yippee Noodles",
+   "category": "noodles",
+   "pack_size": "70g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 14,
+   "ptr": 138,
+   "aliases": [
+    "yippee",
+    "yipee",
+    "yippie",
+    "यिप्पी",
+    "யிப்பி"
+   ],
+   "substitute_skus": [
+    "MAGGI-70G",
+    "TOPRAMEN-70G"
+   ]
+  },
+  {
+   "sku": "YIPPEE-240G",
+   "brand": "Sunfeast",
+   "name": "Yippee Noodles",
+   "category": "noodles",
+   "pack_size": "240g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 50,
+   "ptr": 246,
+   "aliases": [
+    "yippee",
+    "yipee",
+    "yippie",
+    "यिप्पी",
+    "யிப்பி"
+   ],
+   "substitute_skus": [
+    "MAGGI-280G"
+   ]
+  },
+  {
+   "sku": "TOPRAMEN-70G",
+   "brand": "Nissin",
+   "name": "Top Ramen",
+   "category": "noodles",
+   "pack_size": "70g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 15,
+   "ptr": 148,
+   "aliases": [
+    "top ramen",
+    "top raman",
+    "टॉप रेमन"
+   ],
+   "substitute_skus": [
+    "MAGGI-70G",
+    "YIPPEE-70G"
+   ]
+  },
+  {
+   "sku": "TOPRAMEN-280G",
+   "brand": "Nissin",
+   "name": "Top Ramen",
+   "category": "noodles",
+   "pack_size": "280g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 58,
+   "ptr": 285,
+   "aliases": [
+    "top ramen",
+    "top raman",
+    "टॉप रेमन"
+   ],
+   "substitute_skus": [
+    "MAGGI-280G",
+    "YIPPEE-240G"
+   ]
+  },
+  {
+   "sku": "CHINGS-150G",
+   "brand": "Ching's",
+   "name": "Ching's Hakka Noodles",
+   "category": "noodles",
+   "pack_size": "150g",
+   "units_per_box": 12,
+   "boxes_per_carton": 6,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "chings",
+    "ching hakka",
+    "चिंग्स"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "SURFEXCEL-500G",
+   "brand": "Surf Excel",
+   "name": "Surf Excel Easy Wash",
+   "category": "detergent",
+   "pack_size": "500g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 70,
+   "ptr": 689,
+   "aliases": [
+    "surf excel",
+    "surf",
+    "sarf",
+    "surf exel",
+    "सर्फ एक्सेल",
+    "सर्फ",
+    "சர்ஃப் எக்செல்"
+   ],
+   "substitute_skus": [
+    "ARIEL-500G",
+    "TIDE-500G"
+   ]
+  },
+  {
+   "sku": "SURFEXCEL-1KG",
+   "brand": "Surf Excel",
+   "name": "Surf Excel Easy Wash",
+   "category": "detergent",
+   "pack_size": "1kg",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 140,
+   "ptr": 689,
+   "aliases": [
+    "surf excel",
+    "surf",
+    "sarf",
+    "surf exel",
+    "सर्फ एक्सेल",
+    "सर्फ",
+    "சர்ஃப் எக்செல்"
+   ],
+   "substitute_skus": [
+    "ARIEL-1KG",
+    "ARIEL-500G"
+   ]
+  },
+  {
+   "sku": "SURFEXCEL-4KG",
+   "brand": "Surf Excel",
+   "name": "Surf Excel Easy Wash",
+   "category": "detergent",
+   "pack_size": "4kg",
+   "units_per_box": 2,
+   "boxes_per_carton": 4,
+   "mrp": 540,
+   "ptr": 886,
+   "aliases": [
+    "surf excel",
+    "surf",
+    "sarf",
+    "surf exel",
+    "सर्फ एक्सेल",
+    "सर्फ",
+    "சர்ஃப் எக்செல்"
+   ],
+   "substitute_skus": [
+    "ARIEL-2KG"
+   ]
+  },
+  {
+   "sku": "ARIEL-500G",
+   "brand": "Ariel",
+   "name": "Ariel Matic",
+   "category": "detergent",
+   "pack_size": "500g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 75,
+   "ptr": 738,
+   "aliases": [
+    "ariel",
+    "aerial",
+    "एरियल",
+    "ஏரியல்"
+   ],
+   "substitute_skus": [
+    "SURFEXCEL-500G",
+    "SURFEXCEL-1KG"
+   ]
+  },
+  {
+   "sku": "ARIEL-1KG",
+   "brand": "Ariel",
+   "name": "Ariel Matic",
+   "category": "detergent",
+   "pack_size": "1kg",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 150,
+   "ptr": 738,
+   "aliases": [
+    "ariel",
+    "aerial",
+    "एरियल",
+    "ஏரியல்"
+   ],
+   "substitute_skus": [
+    "SURFEXCEL-1KG",
+    "SURFEXCEL-500G"
+   ]
+  },
+  {
+   "sku": "ARIEL-2KG",
+   "brand": "Ariel",
+   "name": "Ariel Matic",
+   "category": "detergent",
+   "pack_size": "2kg",
+   "units_per_box": 4,
+   "boxes_per_carton": 4,
+   "mrp": 290,
+   "ptr": 951,
+   "aliases": [
+    "ariel",
+    "aerial",
+    "एरियल",
+    "ஏரியல்"
+   ],
+   "substitute_skus": [
+    "SURFEXCEL-4KG"
+   ]
+  },
+  {
+   "sku": "TIDE-500G",
+   "brand": "Tide",
+   "name": "Tide Plus",
+   "category": "detergent",
+   "pack_size": "500g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 60,
+   "ptr": 590,
+   "aliases": [
+    "tide",
+    "taid",
+    "टाइड",
+    "டைட்"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "TIDE-1KG",
+   "brand": "Tide",
+   "name": "Tide Plus",
+   "category": "detergent",
+   "pack_size": "1kg",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 115,
+   "ptr": 566,
+   "aliases": [
+    "tide",
+    "taid",
+    "टाइड",
+    "டைட்"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "RIN-500G",
+   "brand": "Rin",
+   "name": "Rin Detergent Powder",
+   "category": "detergent",
+   "pack_size": "500g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 45,
+   "ptr": 443,
+   "aliases": [
+    "rin",
+    "reen",
+    "रिन",
+    "ரின்"
+   ],
+   "substitute_skus": [
+    "VIM-500G"
+   ]
+  },
+  {
+   "sku": "RIN-1KG",
+   "brand": "Rin",
+   "name": "Rin Detergent Powder",
+   "category": "detergent",
+   "pack_size": "1kg",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 88,
+   "ptr": 433,
+   "aliases": [
+    "rin",
+    "reen",
+    "रिन",
+    "ரின்"
+   ],
+   "substitute_skus": [
+    "VIM-500G"
+   ]
+  },
+  {
+   "sku": "WHEEL-500G",
+   "brand": "Wheel",
+   "name": "Wheel Active",
+   "category": "detergent",
+   "pack_size": "500g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 30,
+   "ptr": 295,
+   "aliases": [
+    "wheel",
+    "weel",
+    "व्हील"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "WHEEL-1KG",
+   "brand": "Wheel",
+   "name": "Wheel Active",
+   "category": "detergent",
+   "pack_size": "1kg",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 58,
+   "ptr": 285,
+   "aliases": [
+    "wheel",
+    "weel",
+    "व्हील"
+   ],
+   "substitute_skus": [
+    "VIM-300G"
+   ]
+  },
+  {
+   "sku": "WHEEL-2KG",
+   "brand": "Wheel",
+   "name": "Wheel Active",
+   "category": "detergent",
+   "pack_size": "2kg",
+   "units_per_box": 4,
+   "boxes_per_carton": 4,
+   "mrp": 112,
+   "ptr": 367,
+   "aliases": [
+    "wheel",
+    "weel",
+    "व्हील"
+   ],
+   "substitute_skus": [
+    "VIM-500G"
+   ]
+  },
+  {
+   "sku": "VIM-155G",
+   "brand": "Vim",
+   "name": "Vim Dishwash Bar",
+   "category": "detergent",
+   "pack_size": "155g",
+   "units_per_box": 24,
+   "boxes_per_carton": 4,
+   "mrp": 12,
+   "ptr": 236,
+   "aliases": [
+    "vim",
+    "vim bar",
+    "veem",
+    "विम",
+    "விம்"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "VIM-300G",
+   "brand": "Vim",
+   "name": "Vim Dishwash Bar",
+   "category": "detergent",
+   "pack_size": "300g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 25,
+   "ptr": 246,
+   "aliases": [
+    "vim",
+    "vim bar",
+    "veem",
+    "विम",
+    "விம்"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "VIM-500G",
+   "brand": "Vim",
+   "name": "Vim Dishwash Bar",
+   "category": "detergent",
+   "pack_size": "500g",
+   "units_per_box": 12,
+   "boxes_per_carton": 2,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "vim",
+    "vim bar",
+    "veem",
+    "विम",
+    "விம்"
+   ],
+   "substitute_skus": [
+    "RIN-500G",
+    "WHEEL-2KG"
+   ]
+  },
+  {
+   "sku": "DOVE-100G",
+   "brand": "Dove",
+   "name": "Dove Cream Bar",
+   "category": "soap",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 60,
+   "ptr": 590,
+   "aliases": [
+    "dove",
+    "dav",
+    "डव",
+    "டவ்"
+   ],
+   "substitute_skus": [
+    "DETTOL-125G",
+    "LIFEBUOY-4X100G"
+   ]
+  },
+  {
+   "sku": "DOVE-3X100G",
+   "brand": "Dove",
+   "name": "Dove Cream Bar",
+   "category": "soap",
+   "pack_size": "3x100g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 170,
+   "ptr": 836,
+   "aliases": [
+    "dove",
+    "dav",
+    "डव",
+    "டவ்"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "LUX-100G",
+   "brand": "Lux",
+   "name": "Lux Soap",
+   "category": "soap",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 35,
+   "ptr": 344,
+   "aliases": [
+    "lux",
+    "lucks",
+    "लक्स",
+    "லக்ஸ்"
+   ],
+   "substitute_skus": [
+    "SANTOOR-100G",
+    "CINTHOL-100G"
+   ]
+  },
+  {
+   "sku": "LUX-4X100G",
+   "brand": "Lux",
+   "name": "Lux Soap",
+   "category": "soap",
+   "pack_size": "4x100g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 135,
+   "ptr": 664,
+   "aliases": [
+    "lux",
+    "lucks",
+    "लक्स",
+    "லக்ஸ்"
+   ],
+   "substitute_skus": [
+    "SANTOOR-4X100G",
+    "LIFEBUOY-4X100G"
+   ]
+  },
+  {
+   "sku": "LIFEBUOY-100G",
+   "brand": "Lifebuoy",
+   "name": "Lifebuoy Soap",
+   "category": "soap",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 30,
+   "ptr": 295,
+   "aliases": [
+    "lifebuoy",
+    "lifeboy",
+    "life boy",
+    "लाइफबॉय",
+    "லைஃப்பாய்"
+   ],
+   "substitute_skus": [
+    "SANTOOR-100G"
+   ]
+  },
+  {
+   "sku": "LIFEBUOY-4X100G",
+   "brand": "Lifebuoy",
+   "name": "Lifebuoy Soap",
+   "category": "soap",
+   "pack_size": "4x100g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 115,
+   "ptr": 566,
+   "aliases": [
+    "lifebuoy",
+    "lifeboy",
+    "life boy",
+    "लाइफबॉय",
+    "லைஃப்பாய்"
+   ],
+   "substitute_skus": [
+    "SANTOOR-4X100G",
+    "DOVE-100G"
+   ]
+  },
+  {
+   "sku": "DETTOL-75G",
+   "brand": "Dettol",
+   "name": "Dettol Soap",
+   "category": "soap",
+   "pack_size": "75g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "dettol",
+    "detol",
+    "डेटॉल",
+    "டெட்டால்"
+   ],
+   "substitute_skus": [
+    "CINTHOL-100G",
+    "LUX-100G"
+   ]
+  },
+  {
+   "sku": "DETTOL-125G",
+   "brand": "Dettol",
+   "name": "Dettol Soap",
+   "category": "soap",
+   "pack_size": "125g",
+   "units_per_box": 12,
+   "boxes_per_carton": 6,
+   "mrp": 62,
+   "ptr": 610,
+   "aliases": [
+    "dettol",
+    "detol",
+    "डेटॉल",
+    "டெட்டால்"
+   ],
+   "substitute_skus": [
+    "DOVE-100G",
+    "SANTOOR-4X100G"
+   ]
+  },
+  {
+   "sku": "SANTOOR-100G",
+   "brand": "Santoor",
+   "name": "Santoor Soap",
+   "category": "soap",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 34,
+   "ptr": 335,
+   "aliases": [
+    "santoor",
+    "santur",
+    "संतूर",
+    "சந்தூர்"
+   ],
+   "substitute_skus": [
+    "LUX-100G",
+    "CINTHOL-100G"
+   ]
+  },
+  {
+   "sku": "SANTOOR-4X100G",
+   "brand": "Santoor",
+   "name": "Santoor Soap",
+   "category": "soap",
+   "pack_size": "4x100g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 130,
+   "ptr": 640,
+   "aliases": [
+    "santoor",
+    "santur",
+    "संतूर",
+    "சந்தூர்"
+   ],
+   "substitute_skus": [
+    "LUX-4X100G",
+    "LIFEBUOY-4X100G"
+   ]
+  },
+  {
+   "sku": "CINTHOL-100G",
+   "brand": "Cinthol",
+   "name": "Cinthol Soap",
+   "category": "soap",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 12,
+   "mrp": 36,
+   "ptr": 354,
+   "aliases": [
+    "cinthol",
+    "sinthol",
+    "सिंथॉल"
+   ],
+   "substitute_skus": [
+    "LUX-100G",
+    "SANTOOR-100G"
+   ]
+  },
+  {
+   "sku": "COLGATE-100G",
+   "brand": "Colgate",
+   "name": "Colgate Strong Teeth",
+   "category": "toothpaste",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 6,
+   "mrp": 55,
+   "ptr": 541,
+   "aliases": [
+    "colgate",
+    "kolgate",
+    "colget",
+    "कोलगेट",
+    "கோல்கேட்"
+   ],
+   "substitute_skus": [
+    "DABURRED-100G",
+    "CLOSEUP-80G"
+   ]
+  },
+  {
+   "sku": "COLGATE-200G",
+   "brand": "Colgate",
+   "name": "Colgate Strong Teeth",
+   "category": "toothpaste",
+   "pack_size": "200g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 105,
+   "ptr": 517,
+   "aliases": [
+    "colgate",
+    "kolgate",
+    "colget",
+    "कोलगेट",
+    "கோல்கேட்"
+   ],
+   "substitute_skus": [
+    "DABURRED-200G",
+    "DABURRED-100G"
+   ]
+  },
+  {
+   "sku": "COLGATE-300G",
+   "brand": "Colgate",
+   "name": "Colgate Strong Teeth",
+   "category": "toothpaste",
+   "pack_size": "300g",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 150,
+   "ptr": 738,
+   "aliases": [
+    "colgate",
+    "kolgate",
+    "colget",
+    "कोलगेट",
+    "கோல்கேட்"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "CLOSEUP-80G",
+   "brand": "Closeup",
+   "name": "Closeup Toothpaste",
+   "category": "toothpaste",
+   "pack_size": "80g",
+   "units_per_box": 12,
+   "boxes_per_carton": 6,
+   "mrp": 50,
+   "ptr": 492,
+   "aliases": [
+    "closeup",
+    "close up",
+    "क्लोज़अप",
+    "க்ளோசப்"
+   ],
+   "substitute_skus": [
+    "DABURRED-200G",
+    "DABURRED-100G"
+   ]
+  },
+  {
+   "sku": "CLOSEUP-150G",
+   "brand": "Closeup",
+   "name": "Closeup Toothpaste",
+   "category": "toothpaste",
+   "pack_size": "150g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 92,
+   "ptr": 453,
+   "aliases": [
+    "closeup",
+    "close up",
+    "क्लोज़अप",
+    "க்ளோசப்"
+   ],
+   "substitute_skus": [
+    "PEPSODENT-100G",
+    "DABURRED-200G"
+   ]
+  },
+  {
+   "sku": "PEPSODENT-100G",
+   "brand": "Pepsodent",
+   "name": "Pepsodent Toothpaste",
+   "category": "toothpaste",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 6,
+   "mrp": 45,
+   "ptr": 443,
+   "aliases": [
+    "pepsodent",
+    "pepsodant",
+    "पेप्सोडेंट"
+   ],
+   "substitute_skus": [
+    "CLOSEUP-150G",
+    "DABURRED-200G"
+   ]
+  },
+  {
+   "sku": "PEPSODENT-200G",
+   "brand": "Pepsodent",
+   "name": "Pepsodent Toothpaste",
+   "category": "toothpaste",
+   "pack_size": "200g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 85,
+   "ptr": 418,
+   "aliases": [
+    "pepsodent",
+    "pepsodant",
+    "पेप्सोडेंट"
+   ],
+   "substitute_skus": [
+    "CLOSEUP-150G"
+   ]
+  },
+  {
+   "sku": "DABURRED-100G",
+   "brand": "Dabur",
+   "name": "Dabur Red Paste",
+   "category": "toothpaste",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 6,
+   "mrp": 52,
+   "ptr": 512,
+   "aliases": [
+    "dabur red",
+    "dabar red",
+    "डाबर रेड"
+   ],
+   "substitute_skus": [
+    "COLGATE-100G",
+    "PEPSODENT-100G"
+   ]
+  },
+  {
+   "sku": "DABURRED-200G",
+   "brand": "Dabur",
+   "name": "Dabur Red Paste",
+   "category": "toothpaste",
+   "pack_size": "200g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 98,
+   "ptr": 482,
+   "aliases": [
+    "dabur red",
+    "dabar red",
+    "डाबर रेड"
+   ],
+   "substitute_skus": [
+    "COLGATE-200G",
+    "PEPSODENT-200G"
+   ]
+  },
+  {
+   "sku": "REDLABEL-250G",
+   "brand": "Brooke Bond",
+   "name": "Brooke Bond Red Label",
+   "category": "tea",
+   "pack_size": "250g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 130,
+   "ptr": 1279,
+   "aliases": [
+    "red label",
+    "red lable",
+    "brooke bond",
+    "रेड लेबल",
+    "ரெட் லேபிள்"
+   ],
+   "substitute_skus": [
+    "TATATEA-250G",
+    "WAGHBAKRI-250G"
+   ]
+  },
+  {
+   "sku": "REDLABEL-500G",
+   "brand": "Brooke Bond",
+   "name": "Brooke Bond Red Label",
+   "category": "tea",
+   "pack_size": "500g",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 255,
+   "ptr": 1255,
+   "aliases": [
+    "red label",
+    "red lable",
+    "brooke bond",
+    "रेड लेबल",
+    "ரெட் லேபிள்"
+   ],
+   "substitute_skus": [
+    "TATATEA-500G",
+    "WAGHBAKRI-500G"
+   ]
+  },
+  {
+   "sku": "REDLABEL-1KG",
+   "brand": "Brooke Bond",
+   "name": "Brooke Bond Red Label",
+   "category": "tea",
+   "pack_size": "1kg",
+   "units_per_box": 6,
+   "boxes_per_carton": 2,
+   "mrp": 500,
+   "ptr": 2460,
+   "aliases": [
+    "red label",
+    "red lable",
+    "brooke bond",
+    "रेड लेबल",
+    "ரெட் லேபிள்"
+   ],
+   "substitute_skus": [
+    "TATATEA-1KG"
+   ]
+  },
+  {
+   "sku": "TATATEA-250G",
+   "brand": "Tata",
+   "name": "Tata Tea Premium",
+   "category": "tea",
+   "pack_size": "250g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 125,
+   "ptr": 1230,
+   "aliases": [
+    "tata tea",
+    "tata chai",
+    "टाटा टी",
+    "டாடா டீ"
+   ],
+   "substitute_skus": [
+    "REDLABEL-250G",
+    "WAGHBAKRI-250G"
+   ]
+  },
+  {
+   "sku": "TATATEA-500G",
+   "brand": "Tata",
+   "name": "Tata Tea Premium",
+   "category": "tea",
+   "pack_size": "500g",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 245,
+   "ptr": 1205,
+   "aliases": [
+    "tata tea",
+    "tata chai",
+    "टाटा टी",
+    "டாடா டீ"
+   ],
+   "substitute_skus": [
+    "REDLABEL-500G",
+    "WAGHBAKRI-500G"
+   ]
+  },
+  {
+   "sku": "TATATEA-1KG",
+   "brand": "Tata",
+   "name": "Tata Tea Premium",
+   "category": "tea",
+   "pack_size": "1kg",
+   "units_per_box": 6,
+   "boxes_per_carton": 2,
+   "mrp": 480,
+   "ptr": 2362,
+   "aliases": [
+    "tata tea",
+    "tata chai",
+    "टाटा टी",
+    "டாடா டீ"
+   ],
+   "substitute_skus": [
+    "REDLABEL-1KG"
+   ]
+  },
+  {
+   "sku": "TAJMAHAL-250G",
+   "brand": "Brooke Bond",
+   "name": "Taj Mahal Tea",
+   "category": "tea",
+   "pack_size": "250g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 170,
+   "ptr": 1673,
+   "aliases": [
+    "taj mahal",
+    "taj",
+    "ताज महल"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "TAJMAHAL-500G",
+   "brand": "Brooke Bond",
+   "name": "Taj Mahal Tea",
+   "category": "tea",
+   "pack_size": "500g",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 335,
+   "ptr": 1648,
+   "aliases": [
+    "taj mahal",
+    "taj",
+    "ताज महल"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "WAGHBAKRI-250G",
+   "brand": "Wagh Bakri",
+   "name": "Wagh Bakri Tea",
+   "category": "tea",
+   "pack_size": "250g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 140,
+   "ptr": 1378,
+   "aliases": [
+    "wagh bakri",
+    "bagh bakri",
+    "वाघ बकरी"
+   ],
+   "substitute_skus": [
+    "REDLABEL-250G",
+    "TATATEA-250G"
+   ]
+  },
+  {
+   "sku": "WAGHBAKRI-500G",
+   "brand": "Wagh Bakri",
+   "name": "Wagh Bakri Tea",
+   "category": "tea",
+   "pack_size": "500g",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 275,
+   "ptr": 1353,
+   "aliases": [
+    "wagh bakri",
+    "bagh bakri",
+    "वाघ बकरी"
+   ],
+   "substitute_skus": [
+    "REDLABEL-500G",
+    "TATATEA-500G"
+   ]
+  },
+  {
+   "sku": "THUMSUP-250ML",
+   "brand": "Coca-Cola",
+   "name": "Thums Up",
+   "category": "drinks",
+   "pack_size": "250ml",
+   "units_per_box": 24,
+   "boxes_per_carton": 1,
+   "mrp": 20,
+   "ptr": 394,
+   "aliases": [
+    "thums up",
+    "thumbs up",
+    "thumsup",
+    "थम्स अप",
+    "தம்ஸ் அப்"
+   ],
+   "substitute_skus": [
+    "MAAZA-250ML",
+    "SPRITE-250ML"
+   ]
+  },
+  {
+   "sku": "THUMSUP-750ML",
+   "brand": "Coca-Cola",
+   "name": "Thums Up",
+   "category": "drinks",
+   "pack_size": "750ml",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "thums up",
+    "thumbs up",
+    "thumsup",
+    "थम्स अप",
+    "தம்ஸ் அப்"
+   ],
+   "substitute_skus": [
+    "SPRITE-750ML",
+    "PEPSI-750ML"
+   ]
+  },
+  {
+   "sku": "THUMSUP-2L",
+   "brand": "Coca-Cola",
+   "name": "Thums Up",
+   "category": "drinks",
+   "pack_size": "2l",
+   "units_per_box": 6,
+   "boxes_per_carton": 1,
+   "mrp": 95,
+   "ptr": 467,
+   "aliases": [
+    "thums up",
+    "thumbs up",
+    "thumsup",
+    "थम्स अप",
+    "தம்ஸ் அப்"
+   ],
+   "substitute_skus": [
+    "SPRITE-2L",
+    "PEPSI-2L"
+   ]
+  },
+  {
+   "sku": "FROOTI-125ML",
+   "brand": "Parle Agro",
+   "name": "Frooti",
+   "category": "drinks",
+   "pack_size": "125ml",
+   "units_per_box": 30,
+   "boxes_per_carton": 1,
+   "mrp": 10,
+   "ptr": 246,
+   "aliases": [
+    "frooti",
+    "fruity",
+    "फ्रूटी",
+    "ஃப்ரூட்டி"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "FROOTI-600ML",
+   "brand": "Parle Agro",
+   "name": "Frooti",
+   "category": "drinks",
+   "pack_size": "600ml",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 35,
+   "ptr": 344,
+   "aliases": [
+    "frooti",
+    "fruity",
+    "फ्रूटी",
+    "ஃப்ரூட்டி"
+   ],
+   "substitute_skus": [
+    "MAAZA-600ML",
+    "MAAZA-1.2L"
+   ]
+  },
+  {
+   "sku": "MAAZA-250ML",
+   "brand": "Coca-Cola",
+   "name": "Maaza",
+   "category": "drinks",
+   "pack_size": "250ml",
+   "units_per_box": 24,
+   "boxes_per_carton": 1,
+   "mrp": 20,
+   "ptr": 394,
+   "aliases": [
+    "maaza",
+    "maza",
+    "माज़ा",
+    "மாசா"
+   ],
+   "substitute_skus": [
+    "THUMSUP-250ML",
+    "SPRITE-250ML"
+   ]
+  },
+  {
+   "sku": "MAAZA-600ML",
+   "brand": "Coca-Cola",
+   "name": "Maaza",
+   "category": "drinks",
+   "pack_size": "600ml",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 38,
+   "ptr": 374,
+   "aliases": [
+    "maaza",
+    "maza",
+    "माज़ा",
+    "மாசா"
+   ],
+   "substitute_skus": [
+    "FROOTI-600ML",
+    "THUMSUP-250ML"
+   ]
+  },
+  {
+   "sku": "MAAZA-1.2L",
+   "brand": "Coca-Cola",
+   "name": "Maaza",
+   "category": "drinks",
+   "pack_size": "1.2l",
+   "units_per_box": 6,
+   "boxes_per_carton": 1,
+   "mrp": 70,
+   "ptr": 344,
+   "aliases": [
+    "maaza",
+    "maza",
+    "माज़ा",
+    "மாசா"
+   ],
+   "substitute_skus": [
+    "FROOTI-600ML",
+    "THUMSUP-250ML"
+   ]
+  },
+  {
+   "sku": "SPRITE-250ML",
+   "brand": "Coca-Cola",
+   "name": "Sprite",
+   "category": "drinks",
+   "pack_size": "250ml",
+   "units_per_box": 24,
+   "boxes_per_carton": 1,
+   "mrp": 20,
+   "ptr": 394,
+   "aliases": [
+    "sprite",
+    "spright",
+    "स्प्राइट",
+    "ஸ்ப்ரைட்"
+   ],
+   "substitute_skus": [
+    "THUMSUP-250ML",
+    "MAAZA-250ML"
+   ]
+  },
+  {
+   "sku": "SPRITE-750ML",
+   "brand": "Coca-Cola",
+   "name": "Sprite",
+   "category": "drinks",
+   "pack_size": "750ml",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "sprite",
+    "spright",
+    "स्प्राइट",
+    "ஸ்ப்ரைட்"
+   ],
+   "substitute_skus": [
+    "THUMSUP-750ML",
+    "PEPSI-750ML"
+   ]
+  },
+  {
+   "sku": "SPRITE-2L",
+   "brand": "Coca-Cola",
+   "name": "Sprite",
+   "category": "drinks",
+   "pack_size": "2l",
+   "units_per_box": 6,
+   "boxes_per_carton": 1,
+   "mrp": 95,
+   "ptr": 467,
+   "aliases": [
+    "sprite",
+    "spright",
+    "स्प्राइट",
+    "ஸ்ப்ரைட்"
+   ],
+   "substitute_skus": [
+    "THUMSUP-2L",
+    "PEPSI-2L"
+   ]
+  },
+  {
+   "sku": "PEPSI-250ML",
+   "brand": "PepsiCo",
+   "name": "Pepsi",
+   "category": "drinks",
+   "pack_size": "250ml",
+   "units_per_box": 24,
+   "boxes_per_carton": 1,
+   "mrp": 20,
+   "ptr": 394,
+   "aliases": [
+    "pepsi",
+    "पेप्सी",
+    "பெப்சி"
+   ],
+   "substitute_skus": [
+    "THUMSUP-250ML",
+    "MAAZA-250ML"
+   ]
+  },
+  {
+   "sku": "PEPSI-750ML",
+   "brand": "PepsiCo",
+   "name": "Pepsi",
+   "category": "drinks",
+   "pack_size": "750ml",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "pepsi",
+    "पेप्सी",
+    "பெப்சி"
+   ],
+   "substitute_skus": [
+    "THUMSUP-750ML",
+    "SPRITE-750ML"
+   ]
+  },
+  {
+   "sku": "PEPSI-2L",
+   "brand": "PepsiCo",
+   "name": "Pepsi",
+   "category": "drinks",
+   "pack_size": "2l",
+   "units_per_box": 6,
+   "boxes_per_carton": 1,
+   "mrp": 95,
+   "ptr": 467,
+   "aliases": [
+    "pepsi",
+    "पेप्सी",
+    "பெப்சி"
+   ],
+   "substitute_skus": [
+    "THUMSUP-2L",
+    "SPRITE-2L"
+   ]
+  },
+  {
+   "sku": "LIMCA-250ML",
+   "brand": "Coca-Cola",
+   "name": "Limca",
+   "category": "drinks",
+   "pack_size": "250ml",
+   "units_per_box": 24,
+   "boxes_per_carton": 1,
+   "mrp": 20,
+   "ptr": 394,
+   "aliases": [
+    "limca",
+    "limka",
+    "लिम्का"
+   ],
+   "substitute_skus": [
+    "THUMSUP-250ML",
+    "MAAZA-250ML"
+   ]
+  },
+  {
+   "sku": "LIMCA-750ML",
+   "brand": "Coca-Cola",
+   "name": "Limca",
+   "category": "drinks",
+   "pack_size": "750ml",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "limca",
+    "limka",
+    "लिम्का"
+   ],
+   "substitute_skus": [
+    "THUMSUP-750ML",
+    "SPRITE-750ML"
+   ]
+  },
+  {
+   "sku": "SENSODYNE-70G",
+   "brand": "Sensodyne",
+   "name": "Sensodyne Toothpaste",
+   "category": "toothpaste",
+   "pack_size": "70g",
+   "units_per_box": 12,
+   "boxes_per_carton": 6,
+   "mrp": 120,
+   "ptr": 1181,
+   "aliases": [
+    "sensodyne",
+    "sensodine",
+    "सेंसोडाइन"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "SENSODYNE-150G",
+   "brand": "Sensodyne",
+   "name": "Sensodyne Toothpaste",
+   "category": "toothpaste",
+   "pack_size": "150g",
+   "units_per_box": 6,
+   "boxes_per_carton": 6,
+   "mrp": 240,
+   "ptr": 1181,
+   "aliases": [
+    "sensodyne",
+    "sensodine",
+    "सेंसोडाइन"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "UNCLECHIPPS-27G",
+   "brand": "Uncle Chipps",
+   "name": "Uncle Chipps Spicy Treat",
+   "category": "snacks",
+   "pack_size": "27g",
+   "units_per_box": 24,
+   "boxes_per_carton": 4,
+   "mrp": 10,
+   "ptr": 197,
+   "aliases": [
+    "uncle chipps",
+    "uncle chips",
+    "अंकल चिप्स"
+   ],
+   "substitute_skus": [
+    "LAYS-26G",
+    "LAYS-52G"
+   ]
+  },
+  {
+   "sku": "UNCLECHIPPS-55G",
+   "brand": "Uncle Chipps",
+   "name": "Uncle Chipps Spicy Treat",
+   "category": "snacks",
+   "pack_size": "55g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 20,
+   "ptr": 197,
+   "aliases": [
+    "uncle chipps",
+    "uncle chips",
+    "अंकल चिप्स"
+   ],
+   "substitute_skus": [
+    "LAYS-26G",
+    "LAYS-52G"
+   ]
+  },
+  {
+   "sku": "LAYS-26G",
+   "brand": "Lay's",
+   "name": "Lay's Magic Masala",
+   "category": "snacks",
+   "pack_size": "26g",
+   "units_per_box": 24,
+   "boxes_per_carton": 4,
+   "mrp": 10,
+   "ptr": 197,
+   "aliases": [
+    "lays",
+    "lay's",
+    "les",
+    "लेज़",
+    "லேஸ்"
+   ],
+   "substitute_skus": [
+    "UNCLECHIPPS-27G",
+    "UNCLECHIPPS-55G"
+   ]
+  },
+  {
+   "sku": "LAYS-52G",
+   "brand": "Lay's",
+   "name": "Lay's Magic Masala",
+   "category": "snacks",
+   "pack_size": "52g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 20,
+   "ptr": 197,
+   "aliases": [
+    "lays",
+    "lay's",
+    "les",
+    "लेज़",
+    "லேஸ்"
+   ],
+   "substitute_skus": [
+    "UNCLECHIPPS-27G",
+    "UNCLECHIPPS-55G"
+   ]
+  },
+  {
+   "sku": "LAYS-90G",
+   "brand": "Lay's",
+   "name": "Lay's Magic Masala",
+   "category": "snacks",
+   "pack_size": "90g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "lays",
+    "lay's",
+    "les",
+    "लेज़",
+    "லேஸ்"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "KURKURE-40G",
+   "brand": "Kurkure",
+   "name": "Kurkure Masala Munch",
+   "category": "snacks",
+   "pack_size": "40g",
+   "units_per_box": 24,
+   "boxes_per_carton": 4,
+   "mrp": 10,
+   "ptr": 197,
+   "aliases": [
+    "kurkure",
+    "kurkuri",
+    "कुरकुरे",
+    "குர்குரே"
+   ],
+   "substitute_skus": [
+    "UNCLECHIPPS-27G",
+    "UNCLECHIPPS-55G"
+   ]
+  },
+  {
+   "sku": "KURKURE-90G",
+   "brand": "Kurkure",
+   "name": "Kurkure Masala Munch",
+   "category": "snacks",
+   "pack_size": "90g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 20,
+   "ptr": 197,
+   "aliases": [
+    "kurkure",
+    "kurkuri",
+    "कुरकुरे",
+    "குர்குரே"
+   ],
+   "substitute_skus": [
+    "UNCLECHIPPS-27G",
+    "UNCLECHIPPS-55G"
+   ]
+  },
+  {
+   "sku": "BINGO-36G",
+   "brand": "Bingo",
+   "name": "Bingo Mad Angles",
+   "category": "snacks",
+   "pack_size": "36g",
+   "units_per_box": 24,
+   "boxes_per_carton": 4,
+   "mrp": 10,
+   "ptr": 197,
+   "aliases": [
+    "bingo",
+    "mad angles",
+    "बिंगो",
+    "பிங்கோ"
+   ],
+   "substitute_skus": [
+    "UNCLECHIPPS-27G",
+    "UNCLECHIPPS-55G"
+   ]
+  },
+  {
+   "sku": "BINGO-72G",
+   "brand": "Bingo",
+   "name": "Bingo Mad Angles",
+   "category": "snacks",
+   "pack_size": "72g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 20,
+   "ptr": 197,
+   "aliases": [
+    "bingo",
+    "mad angles",
+    "बिंगो",
+    "பிங்கோ"
+   ],
+   "substitute_skus": [
+    "UNCLECHIPPS-27G",
+    "UNCLECHIPPS-55G"
+   ]
+  },
+  {
+   "sku": "HALDIRAM-200G",
+   "brand": "Haldiram's",
+   "name": "Haldiram's Aloo Bhujia",
+   "category": "snacks",
+   "pack_size": "200g",
+   "units_per_box": 12,
+   "boxes_per_carton": 4,
+   "mrp": 55,
+   "ptr": 541,
+   "aliases": [
+    "haldiram",
+    "bhujia",
+    "हल्दीराम"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "HALDIRAM-400G",
+   "brand": "Haldiram's",
+   "name": "Haldiram's Aloo Bhujia",
+   "category": "snacks",
+   "pack_size": "400g",
+   "units_per_box": 6,
+   "boxes_per_carton": 4,
+   "mrp": 105,
+   "ptr": 517,
+   "aliases": [
+    "haldiram",
+    "bhujia",
+    "हल्दीराम"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "FORTUNE-1L",
+   "brand": "Fortune",
+   "name": "Fortune Sunflower Oil",
+   "category": "oil",
+   "pack_size": "1l",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 150,
+   "ptr": 1476,
+   "aliases": [
+    "fortune",
+    "fortune oil",
+    "फॉर्च्यून",
+    "ஃபார்ச்சூன்"
+   ],
+   "substitute_skus": [
+    "DHARA-1L",
+    "SUNDROP-1L"
+   ]
+  },
+  {
+   "sku": "FORTUNE-5L",
+   "brand": "Fortune",
+   "name": "Fortune Sunflower Oil",
+   "category": "oil",
+   "pack_size": "5l",
+   "units_per_box": 2,
+   "boxes_per_carton": 1,
+   "mrp": 720,
+   "ptr": 1181,
+   "aliases": [
+    "fortune",
+    "fortune oil",
+    "फॉर्च्यून",
+    "ஃபார்ச்சூன்"
+   ],
+   "substitute_skus": [
+    "DHARA-5L",
+    "SUNDROP-5L"
+   ]
+  },
+  {
+   "sku": "SAFFOLA-1L",
+   "brand": "Saffola",
+   "name": "Saffola Gold Oil",
+   "category": "oil",
+   "pack_size": "1l",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 190,
+   "ptr": 1870,
+   "aliases": [
+    "saffola",
+    "safola",
+    "सफोला"
+   ],
+   "substitute_skus": [
+    "SUNDROP-1L",
+    "DHARA-1L"
+   ]
+  },
+  {
+   "sku": "SAFFOLA-5L",
+   "brand": "Saffola",
+   "name": "Saffola Gold Oil",
+   "category": "oil",
+   "pack_size": "5l",
+   "units_per_box": 2,
+   "boxes_per_carton": 1,
+   "mrp": 900,
+   "ptr": 1476,
+   "aliases": [
+    "saffola",
+    "safola",
+    "सफोला"
+   ],
+   "substitute_skus": [
+    "SUNDROP-5L",
+    "DHARA-5L"
+   ]
+  },
+  {
+   "sku": "DHARA-1L",
+   "brand": "Dhara",
+   "name": "Dhara Mustard Oil",
+   "category": "oil",
+   "pack_size": "1l",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 165,
+   "ptr": 1624,
+   "aliases": [
+    "dhara",
+    "dhaara",
+    "sarson tel",
+    "धारा"
+   ],
+   "substitute_skus": [
+    "SUNDROP-1L",
+    "FORTUNE-1L"
+   ]
+  },
+  {
+   "sku": "DHARA-5L",
+   "brand": "Dhara",
+   "name": "Dhara Mustard Oil",
+   "category": "oil",
+   "pack_size": "5l",
+   "units_per_box": 2,
+   "boxes_per_carton": 1,
+   "mrp": 790,
+   "ptr": 1296,
+   "aliases": [
+    "dhara",
+    "dhaara",
+    "sarson tel",
+    "धारा"
+   ],
+   "substitute_skus": [
+    "SUNDROP-5L",
+    "FORTUNE-5L"
+   ]
+  },
+  {
+   "sku": "SUNDROP-1L",
+   "brand": "Sundrop",
+   "name": "Sundrop Heart Oil",
+   "category": "oil",
+   "pack_size": "1l",
+   "units_per_box": 12,
+   "boxes_per_carton": 1,
+   "mrp": 170,
+   "ptr": 1673,
+   "aliases": [
+    "sundrop",
+    "sun drop",
+    "सनड्रॉप"
+   ],
+   "substitute_skus": [
+    "DHARA-1L",
+    "FORTUNE-1L"
+   ]
+  },
+  {
+   "sku": "SUNDROP-5L",
+   "brand": "Sundrop",
+   "name": "Sundrop Heart Oil",
+   "category": "oil",
+   "pack_size": "5l",
+   "units_per_box": 2,
+   "boxes_per_carton": 1,
+   "mrp": 820,
+   "ptr": 1345,
+   "aliases": [
+    "sundrop",
+    "sun drop",
+    "सनड्रॉप"
+   ],
+   "substitute_skus": [
+    "DHARA-5L",
+    "SAFFOLA-5L"
+   ]
+  },
+  {
+   "sku": "CATCHHALDI-100G",
+   "brand": "Catch",
+   "name": "Catch Turmeric Powder",
+   "category": "spices",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 5,
+   "mrp": 35,
+   "ptr": 344,
+   "aliases": [
+    "catch haldi",
+    "catch turmeric",
+    "haldi",
+    "कैच हल्दी"
+   ],
+   "substitute_skus": [
+    "EVERESTCHILLI-100G"
+   ]
+  },
+  {
+   "sku": "CATCHHALDI-200G",
+   "brand": "Catch",
+   "name": "Catch Turmeric Powder",
+   "category": "spices",
+   "pack_size": "200g",
+   "units_per_box": 12,
+   "boxes_per_carton": 5,
+   "mrp": 66,
+   "ptr": 649,
+   "aliases": [
+    "catch haldi",
+    "catch turmeric",
+    "haldi",
+    "कैच हल्दी"
+   ],
+   "substitute_skus": []
+  },
+  {
+   "sku": "KITCHENKING-50G",
+   "brand": "Everest",
+   "name": "Everest Kitchen King",
+   "category": "spices",
+   "pack_size": "50g",
+   "units_per_box": 12,
+   "boxes_per_carton": 10,
+   "mrp": 48,
+   "ptr": 472,
+   "aliases": [
+    "kitchen king",
+    "everest kitchen king",
+    "किचन किंग"
+   ],
+   "substitute_skus": [
+    "MDHGARAM-50G"
+   ]
+  },
+  {
+   "sku": "KITCHENKING-100G",
+   "brand": "Everest",
+   "name": "Everest Kitchen King",
+   "category": "spices",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 5,
+   "mrp": 92,
+   "ptr": 905,
+   "aliases": [
+    "kitchen king",
+    "everest kitchen king",
+    "किचन किंग"
+   ],
+   "substitute_skus": [
+    "MDHGARAM-100G"
+   ]
+  },
+  {
+   "sku": "MDHGARAM-50G",
+   "brand": "MDH",
+   "name": "MDH Garam Masala",
+   "category": "spices",
+   "pack_size": "50g",
+   "units_per_box": 12,
+   "boxes_per_carton": 10,
+   "mrp": 45,
+   "ptr": 443,
+   "aliases": [
+    "mdh garam masala",
+    "mdh",
+    "garam masala",
+    "एमडीएच"
+   ],
+   "substitute_skus": [
+    "KITCHENKING-50G",
+    "EVERESTCHILLI-100G"
+   ]
+  },
+  {
+   "sku": "MDHGARAM-100G",
+   "brand": "MDH",
+   "name": "MDH Garam Masala",
+   "category": "spices",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 5,
+   "mrp": 85,
+   "ptr": 836,
+   "aliases": [
+    "mdh garam masala",
+    "mdh",
+    "garam masala",
+    "एमडीएच"
+   ],
+   "substitute_skus": [
+    "KITCHENKING-100G",
+    "EVERESTCHILLI-200G"
+   ]
+  },
+  {
+   "sku": "EVERESTCHILLI-100G",
+   "brand": "Everest",
+   "name": "Everest Chilli Powder",
+   "category": "spices",
+   "pack_size": "100g",
+   "units_per_box": 12,
+   "boxes_per_carton": 5,
+   "mrp": 40,
+   "ptr": 394,
+   "aliases": [
+    "everest chilli",
+    "everest mirchi",
+    "everest",
+    "एवरेस्ट",
+    "எவரெஸ்ட்"
+   ],
+   "substitute_skus": [
+    "CATCHHALDI-100G",
+    "MDHGARAM-50G"
+   ]
+  },
+  {
+   "sku": "EVERESTCHILLI-200G",
+   "brand": "Everest",
+   "name": "Everest Chilli Powder",
+   "category": "spices",
+   "pack_size": "200g",
+   "units_per_box": 12,
+   "boxes_per_carton": 5,
+   "mrp": 76,
+   "ptr": 748,
+   "aliases": [
+    "everest chilli",
+    "everest mirchi",
+    "everest",
+    "एवरेस्ट",
+    "எவரெஸ்ட்"
+   ],
+   "substitute_skus": [
+    "CATCHHALDI-200G",
+    "MDHGARAM-100G"
+   ]
+  },
+  {
+   "sku": "TATASALT-1KG",
+   "brand": "Tata",
+   "name": "Tata Salt",
+   "category": "spices",
+   "pack_size": "1kg",
+   "units_per_box": 10,
+   "boxes_per_carton": 5,
+   "mrp": 28,
+   "ptr": 230,
+   "aliases": [
+    "tata salt",
+    "tata namak",
+    "टाटा नमक",
+    "டாடா உப்பு"
+   ],
+   "substitute_skus": []
+  }
+ ],
+ "retailers": [
+  {
+   "retailer_id": "R-001",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Verma Traders",
+   "owner_name": "Sanjay Verma",
+   "area": "Laxmi Nagar",
+   "aliases": [
+    "verma traders",
+    "verma ji ki dukaan",
+    "वर्मा Traders"
+   ],
+   "credit_limit": 110000,
+   "outstanding": 48300,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "HIDESEEK-100G",
+     "avg_boxes": 6.0
+    },
+    {
+     "sku": "TATATEA-250G",
+     "avg_boxes": 6.8
+    },
+    {
+     "sku": "KURKURE-90G",
+     "avg_boxes": 9.5
+    },
+    {
+     "sku": "CATCHHALDI-200G",
+     "avg_boxes": 8.2
+    },
+    {
+     "sku": "BOURBON-150G",
+     "avg_boxes": 5.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-002",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Gupta Super Mart",
+   "owner_name": "Manoj Gupta",
+   "area": "Karol Bagh",
+   "aliases": [
+    "gupta super",
+    "gupta ji ki dukaan",
+    "गुप्ता Super Mart"
+   ],
+   "credit_limit": 60000,
+   "outstanding": 29500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "CATCHHALDI-200G",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "GOODDAY-200G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "TAJMAHAL-500G",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "CATCHHALDI-100G",
+     "avg_boxes": 8.1
+    },
+    {
+     "sku": "PEPSI-250ML",
+     "avg_boxes": 5.7
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-003",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Sharma General Store",
+   "owner_name": "Rajesh Sharma",
+   "area": "Lajpat Nagar",
+   "credit_limit": 80000,
+   "outstanding": 30000,
+   "oldest_overdue_days": 52,
+   "aliases": [
+    "sharma general",
+    "sharma ji ki dukaan",
+    "शर्मा जनरल स्टोर"
+   ],
+   "usual_items": [
+    {
+     "sku": "TAJMAHAL-500G",
+     "avg_boxes": 6.4
+    },
+    {
+     "sku": "MARIE-250G",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "MDHGARAM-50G",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "SENSODYNE-70G",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "MONACO-200G",
+     "avg_boxes": 6.8
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-004",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Malhotra Kirana Store",
+   "owner_name": "Ashok Malhotra",
+   "area": "Lajpat Nagar",
+   "aliases": [
+    "malhotra kirana",
+    "malhotra ji ki dukaan",
+    "मल्होत्रा Kirana Store"
+   ],
+   "credit_limit": 90000,
+   "outstanding": 40700,
+   "oldest_overdue_days": 86,
+   "usual_items": [
+    {
+     "sku": "DETTOL-125G",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "UNCLECHIPPS-55G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "ARIEL-2KG",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "TOPRAMEN-280G",
+     "avg_boxes": 6.0
+    },
+    {
+     "sku": "MAGGI-70G",
+     "avg_boxes": 6.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-005",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Arora General Store",
+   "owner_name": "Sanjay Arora",
+   "area": "Laxmi Nagar",
+   "aliases": [
+    "arora general",
+    "arora ji ki dukaan",
+    "अरोड़ा General Store"
+   ],
+   "credit_limit": 80000,
+   "outstanding": 72000,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "BINGO-72G",
+     "avg_boxes": 6.7
+    },
+    {
+     "sku": "SENSODYNE-150G",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "ARIEL-2KG",
+     "avg_boxes": 7.0
+    },
+    {
+     "sku": "DHARA-5L",
+     "avg_boxes": 5.4
+    },
+    {
+     "sku": "FROOTI-125ML",
+     "avg_boxes": 6.9
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-006",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Jain Super Mart",
+   "owner_name": "Mahesh Jain",
+   "area": "Karol Bagh",
+   "aliases": [
+    "jain super",
+    "jain ji ki dukaan",
+    "जैन Super Mart"
+   ],
+   "credit_limit": 40000,
+   "outstanding": 31500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "FROOTI-600ML",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "BINGO-36G",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "FORTUNE-1L",
+     "avg_boxes": 6.5
+    },
+    {
+     "sku": "MAAZA-250ML",
+     "avg_boxes": 6.0
+    },
+    {
+     "sku": "WAGHBAKRI-500G",
+     "avg_boxes": 7.5
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-007",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Aggarwal Provision Store",
+   "owner_name": "Manoj Aggarwal",
+   "area": "Sector 12 Noida",
+   "aliases": [
+    "aggarwal provision",
+    "aggarwal ji ki dukaan",
+    "अग्रवाल Provision Store"
+   ],
+   "credit_limit": 120000,
+   "outstanding": 100600,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "GOODDAY-200G",
+     "avg_boxes": 8.1
+    },
+    {
+     "sku": "SPRITE-250ML",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "LIFEBUOY-100G",
+     "avg_boxes": 8.4
+    },
+    {
+     "sku": "TOPRAMEN-280G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "REDLABEL-500G",
+     "avg_boxes": 7.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-008",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Verma Super Mart",
+   "owner_name": "Manoj Verma",
+   "area": "Karol Bagh",
+   "aliases": [
+    "verma super",
+    "verma ji ki dukaan",
+    "वर्मा Super Mart"
+   ],
+   "credit_limit": 50000,
+   "outstanding": 27500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "BOURBON-60G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "LIMCA-750ML",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "MAAZA-600ML",
+     "avg_boxes": 6.3
+    },
+    {
+     "sku": "YIPPEE-70G",
+     "avg_boxes": 8.0
+    },
+    {
+     "sku": "MAAZA-1.2L",
+     "avg_boxes": 7.4
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-009",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Verma General Store",
+   "owner_name": "Rajesh Verma",
+   "area": "Mayur Vihar",
+   "aliases": [
+    "verma general",
+    "verma ji ki dukaan",
+    "वर्मा General Store"
+   ],
+   "credit_limit": 110000,
+   "outstanding": 49100,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "SURFEXCEL-1KG",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "DARKFAN-75G",
+     "avg_boxes": 8.5
+    },
+    {
+     "sku": "SENSODYNE-70G",
+     "avg_boxes": 9.0
+    },
+    {
+     "sku": "LIFEBUOY-4X100G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "LIFEBUOY-100G",
+     "avg_boxes": 7.1
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-010",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Chauhan Traders",
+   "owner_name": "Sunil Chauhan",
+   "area": "Mayur Vihar",
+   "aliases": [
+    "chauhan traders",
+    "chauhan ji ki dukaan",
+    "चौहान Traders"
+   ],
+   "credit_limit": 30000,
+   "outstanding": 5300,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "COLGATE-300G",
+     "avg_boxes": 9.1
+    },
+    {
+     "sku": "WAGHBAKRI-500G",
+     "avg_boxes": 6.7
+    },
+    {
+     "sku": "KRACKJACK-60G",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "SAFFOLA-1L",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "DARKFAN-75G",
+     "avg_boxes": 5.9
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-011",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Gupta Traders",
+   "owner_name": "Vinod Gupta",
+   "area": "Dwarka Sector 10",
+   "aliases": [
+    "gupta traders",
+    "gupta ji ki dukaan",
+    "गुप्ता Traders"
+   ],
+   "credit_limit": 50000,
+   "outstanding": 19100,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "HIDESEEK-100G",
+     "avg_boxes": 8.7
+    },
+    {
+     "sku": "EVERESTCHILLI-100G",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "TATATEA-250G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "HALDIRAM-200G",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "LUX-100G",
+     "avg_boxes": 10.1
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-012",
+   "beat_id": "B-DEL-1",
+   "status": "active",
+   "name": "Saxena Super Mart",
+   "owner_name": "Sunil Saxena",
+   "area": "Rohini Sector 7",
+   "aliases": [
+    "saxena super",
+    "saxena ji ki dukaan",
+    "सक्सेना Super Mart"
+   ],
+   "credit_limit": 70000,
+   "outstanding": 63300,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "KRACKJACK-200G",
+     "avg_boxes": 7.7
+    },
+    {
+     "sku": "MAGGI-140G",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "MARIE-250G",
+     "avg_boxes": 5.1
+    },
+    {
+     "sku": "WHEEL-1KG",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "SURFEXCEL-4KG",
+     "avg_boxes": 8.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-013",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Goel Provision Store",
+   "owner_name": "Manoj Goel",
+   "area": "Karol Bagh",
+   "aliases": [
+    "goel provision",
+    "goel ji ki dukaan",
+    "गोयल Provision Store"
+   ],
+   "credit_limit": 120000,
+   "outstanding": 80100,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "WAGHBAKRI-250G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "TAJMAHAL-500G",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "PARLEG-800G",
+     "avg_boxes": 9.0
+    },
+    {
+     "sku": "TATATEA-1KG",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "MARIE-120G",
+     "avg_boxes": 7.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-014",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Gupta Kirana Store",
+   "owner_name": "Mahesh Gupta",
+   "area": "Sector 12 Noida",
+   "credit_limit": 50000,
+   "outstanding": 42000,
+   "oldest_overdue_days": 0,
+   "aliases": [
+    "gupta kirana",
+    "gupta ji ki dukaan",
+    "गुप्ता किराना",
+    "गुप्ता जी की दुकान"
+   ],
+   "usual_items": [
+    {
+     "sku": "MAGGI-70G",
+     "avg_boxes": 60.0
+    },
+    {
+     "sku": "PARLEG-70G",
+     "avg_boxes": 10.0
+    },
+    {
+     "sku": "SURFEXCEL-1KG",
+     "avg_boxes": 4.0
+    },
+    {
+     "sku": "ARIEL-2KG",
+     "avg_boxes": 8.7
+    },
+    {
+     "sku": "HIDESEEK-100G",
+     "avg_boxes": 6.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-015",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Goel Super Mart",
+   "owner_name": "Vinod Goel",
+   "area": "Mayur Vihar",
+   "aliases": [
+    "goel super",
+    "goel ji ki dukaan",
+    "गोयल Super Mart"
+   ],
+   "credit_limit": 50000,
+   "outstanding": 39100,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "GOODDAY-600G",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "SENSODYNE-70G",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "COLGATE-100G",
+     "avg_boxes": 6.1
+    },
+    {
+     "sku": "MARIE-250G",
+     "avg_boxes": 8.5
+    },
+    {
+     "sku": "MAGGI-280G",
+     "avg_boxes": 6.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-016",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Saxena Traders",
+   "owner_name": "Manoj Saxena",
+   "area": "Gurgaon Sector 14",
+   "aliases": [
+    "saxena traders",
+    "saxena ji ki dukaan",
+    "सक्सेना Traders"
+   ],
+   "credit_limit": 140000,
+   "outstanding": 120900,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "HALDIRAM-400G",
+     "avg_boxes": 7.8
+    },
+    {
+     "sku": "TIDE-1KG",
+     "avg_boxes": 7.7
+    },
+    {
+     "sku": "PEPSI-250ML",
+     "avg_boxes": 8.4
+    },
+    {
+     "sku": "THUMSUP-2L",
+     "avg_boxes": 8.2
+    },
+    {
+     "sku": "DABURRED-100G",
+     "avg_boxes": 7.4
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-017",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Arora Provision Store",
+   "owner_name": "Sunil Arora",
+   "area": "Gurgaon Sector 14",
+   "aliases": [
+    "arora provision",
+    "arora ji ki dukaan",
+    "अरोड़ा Provision Store"
+   ],
+   "credit_limit": 20000,
+   "outstanding": 2100,
+   "oldest_overdue_days": 82,
+   "usual_items": [
+    {
+     "sku": "WHEEL-500G",
+     "avg_boxes": 5.8
+    },
+    {
+     "sku": "DARKFAN-300G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "SPRITE-2L",
+     "avg_boxes": 6.0
+    },
+    {
+     "sku": "PEPSODENT-100G",
+     "avg_boxes": 6.4
+    },
+    {
+     "sku": "TATATEA-1KG",
+     "avg_boxes": 6.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-018",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Malhotra Super Mart",
+   "owner_name": "Manoj Malhotra",
+   "area": "Dwarka Sector 10",
+   "aliases": [
+    "malhotra super",
+    "malhotra ji ki dukaan",
+    "मल्होत्रा Super Mart"
+   ],
+   "credit_limit": 80000,
+   "outstanding": 38500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "LIMCA-750ML",
+     "avg_boxes": 6.7
+    },
+    {
+     "sku": "TAJMAHAL-500G",
+     "avg_boxes": 6.3
+    },
+    {
+     "sku": "KITCHENKING-50G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "CATCHHALDI-200G",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "PEPSI-250ML",
+     "avg_boxes": 7.9
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-019",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Gupta General Store",
+   "owner_name": "Deepak Gupta",
+   "area": "Gurgaon Sector 14",
+   "aliases": [
+    "gupta general",
+    "gupta ji ki dukaan",
+    "गुप्ता General Store"
+   ],
+   "credit_limit": 60000,
+   "outstanding": 24300,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "SUNDROP-1L",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "DARKFAN-75G",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "VIM-300G",
+     "avg_boxes": 5.1
+    },
+    {
+     "sku": "FORTUNE-5L",
+     "avg_boxes": 7.7
+    },
+    {
+     "sku": "TATASALT-1KG",
+     "avg_boxes": 6.7
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-020",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Saxena Provision Store",
+   "owner_name": "Sunil Saxena",
+   "area": "Rohini Sector 7",
+   "aliases": [
+    "saxena provision",
+    "saxena ji ki dukaan",
+    "सक्सेना Provision Store"
+   ],
+   "credit_limit": 110000,
+   "outstanding": 89000,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "KURKURE-90G",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "FORTUNE-1L",
+     "avg_boxes": 8.1
+    },
+    {
+     "sku": "DOVE-100G",
+     "avg_boxes": 7.6
+    },
+    {
+     "sku": "SENSODYNE-70G",
+     "avg_boxes": 7.0
+    },
+    {
+     "sku": "LAYS-26G",
+     "avg_boxes": 7.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-021",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Verma Provision Store",
+   "owner_name": "Manoj Verma",
+   "area": "Dwarka Sector 10",
+   "aliases": [
+    "verma provision",
+    "verma ji ki dukaan",
+    "वर्मा Provision Store"
+   ],
+   "credit_limit": 60000,
+   "outstanding": 43400,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "ARIEL-2KG",
+     "avg_boxes": 7.7
+    },
+    {
+     "sku": "DETTOL-75G",
+     "avg_boxes": 8.8
+    },
+    {
+     "sku": "SANTOOR-100G",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "VIM-500G",
+     "avg_boxes": 7.8
+    },
+    {
+     "sku": "HALDIRAM-400G",
+     "avg_boxes": 8.1
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-022",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Bansal Traders",
+   "owner_name": "Sunil Bansal",
+   "area": "Karol Bagh",
+   "credit_limit": 120000,
+   "outstanding": 20000,
+   "oldest_overdue_days": 0,
+   "aliases": [
+    "bansal traders",
+    "bansal ji ki dukaan",
+    "बंसल ट्रेडर्स"
+   ],
+   "usual_items": [
+    {
+     "sku": "LIFEBUOY-100G",
+     "avg_boxes": 6.4
+    },
+    {
+     "sku": "PEPSODENT-100G",
+     "avg_boxes": 5.9
+    },
+    {
+     "sku": "CHINGS-150G",
+     "avg_boxes": 9.0
+    },
+    {
+     "sku": "TAJMAHAL-250G",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "VIM-500G",
+     "avg_boxes": 8.1
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-023",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Yadav Kirana Store",
+   "owner_name": "Sunil Yadav",
+   "area": "Laxmi Nagar",
+   "aliases": [
+    "yadav kirana",
+    "yadav ji ki dukaan",
+    "यादव Kirana Store"
+   ],
+   "credit_limit": 20000,
+   "outstanding": 18800,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "CATCHHALDI-200G",
+     "avg_boxes": 7.8
+    },
+    {
+     "sku": "DHARA-5L",
+     "avg_boxes": 6.3
+    },
+    {
+     "sku": "ARIEL-2KG",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "SENSODYNE-150G",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "UNCLECHIPPS-55G",
+     "avg_boxes": 8.3
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-024",
+   "beat_id": "B-DEL-2",
+   "status": "active",
+   "name": "Singh General Store",
+   "owner_name": "Ashok Singh",
+   "area": "Rohini Sector 7",
+   "aliases": [
+    "singh general",
+    "singh ji ki dukaan",
+    "सिंह General Store"
+   ],
+   "credit_limit": 30000,
+   "outstanding": 25800,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "FROOTI-125ML",
+     "avg_boxes": 5.8
+    },
+    {
+     "sku": "LAYS-52G",
+     "avg_boxes": 7.0
+    },
+    {
+     "sku": "VIM-300G",
+     "avg_boxes": 5.9
+    },
+    {
+     "sku": "COLGATE-200G",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "FORTUNE-1L",
+     "avg_boxes": 7.7
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-025",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Singh Traders",
+   "owner_name": "Mahesh Singh",
+   "area": "Rohini Sector 7",
+   "aliases": [
+    "singh traders",
+    "singh ji ki dukaan",
+    "सिंह Traders"
+   ],
+   "credit_limit": 20000,
+   "outstanding": 10000,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "UNCLECHIPPS-55G",
+     "avg_boxes": 5.6
+    },
+    {
+     "sku": "MONACO-200G",
+     "avg_boxes": 6.3
+    },
+    {
+     "sku": "LAYS-90G",
+     "avg_boxes": 7.0
+    },
+    {
+     "sku": "CATCHHALDI-100G",
+     "avg_boxes": 7.6
+    },
+    {
+     "sku": "FORTUNE-5L",
+     "avg_boxes": 6.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-026",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Arora Traders",
+   "owner_name": "Pankaj Arora",
+   "area": "Rohini Sector 7",
+   "aliases": [
+    "arora traders",
+    "arora ji ki dukaan",
+    "अरोड़ा Traders"
+   ],
+   "credit_limit": 30000,
+   "outstanding": 14700,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "SURFEXCEL-4KG",
+     "avg_boxes": 4.8
+    },
+    {
+     "sku": "KRACKJACK-60G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "CHINGS-150G",
+     "avg_boxes": 6.3
+    },
+    {
+     "sku": "PARLEG-250G",
+     "avg_boxes": 6.1
+    },
+    {
+     "sku": "DHARA-1L",
+     "avg_boxes": 7.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-027",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Jain General Store",
+   "owner_name": "Sunil Jain",
+   "area": "Lajpat Nagar",
+   "aliases": [
+    "jain general",
+    "jain ji ki dukaan",
+    "जैन General Store"
+   ],
+   "credit_limit": 150000,
+   "outstanding": 82100,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "UNCLECHIPPS-27G",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "LIFEBUOY-4X100G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "PEPSI-750ML",
+     "avg_boxes": 8.3
+    },
+    {
+     "sku": "FROOTI-125ML",
+     "avg_boxes": 7.7
+    },
+    {
+     "sku": "DARKFAN-75G",
+     "avg_boxes": 6.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-028",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Mittal General Store",
+   "owner_name": "Ashok Mittal",
+   "area": "Mayur Vihar",
+   "aliases": [
+    "mittal general",
+    "mittal ji ki dukaan",
+    "मित्तल General Store"
+   ],
+   "credit_limit": 120000,
+   "outstanding": 39000,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "TIDE-1KG",
+     "avg_boxes": 8.6
+    },
+    {
+     "sku": "DETTOL-125G",
+     "avg_boxes": 7.7
+    },
+    {
+     "sku": "GOODDAY-60G",
+     "avg_boxes": 6.0
+    },
+    {
+     "sku": "MDHGARAM-50G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "CLOSEUP-150G",
+     "avg_boxes": 9.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-029",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Saxena Kirana Store",
+   "owner_name": "Sanjay Saxena",
+   "area": "Sector 12 Noida",
+   "aliases": [
+    "saxena kirana",
+    "saxena ji ki dukaan",
+    "सक्सेना Kirana Store"
+   ],
+   "credit_limit": 40000,
+   "outstanding": 10500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "LIFEBUOY-100G",
+     "avg_boxes": 9.6
+    },
+    {
+     "sku": "GOODDAY-200G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "PEPSODENT-100G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "TATASALT-1KG",
+     "avg_boxes": 8.9
+    },
+    {
+     "sku": "MONACO-200G",
+     "avg_boxes": 7.4
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-030",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Malhotra Provision Store",
+   "owner_name": "Vinod Malhotra",
+   "area": "Mayur Vihar",
+   "aliases": [
+    "malhotra provision",
+    "malhotra ji ki dukaan",
+    "मल्होत्रा Provision Store"
+   ],
+   "credit_limit": 150000,
+   "outstanding": 30000,
+   "oldest_overdue_days": 49,
+   "usual_items": [
+    {
+     "sku": "DABURRED-100G",
+     "avg_boxes": 6.4
+    },
+    {
+     "sku": "TOPRAMEN-280G",
+     "avg_boxes": 8.3
+    },
+    {
+     "sku": "MDHGARAM-50G",
+     "avg_boxes": 5.9
+    },
+    {
+     "sku": "THUMSUP-2L",
+     "avg_boxes": 6.4
+    },
+    {
+     "sku": "HIDESEEK-200G",
+     "avg_boxes": 5.8
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-031",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Goel Traders",
+   "owner_name": "Sanjay Goel",
+   "area": "Rohini Sector 7",
+   "aliases": [
+    "goel traders",
+    "goel ji ki dukaan",
+    "गोयल Traders"
+   ],
+   "credit_limit": 140000,
+   "outstanding": 45200,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "REDLABEL-500G",
+     "avg_boxes": 5.6
+    },
+    {
+     "sku": "WAGHBAKRI-250G",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "GOODDAY-60G",
+     "avg_boxes": 5.0
+    },
+    {
+     "sku": "UNCLECHIPPS-27G",
+     "avg_boxes": 5.6
+    },
+    {
+     "sku": "LUX-4X100G",
+     "avg_boxes": 7.3
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-032",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Verma Kirana Store",
+   "owner_name": "Manoj Verma",
+   "area": "Sector 12 Noida",
+   "aliases": [
+    "verma kirana",
+    "verma ji ki dukaan",
+    "वर्मा Kirana Store"
+   ],
+   "credit_limit": 100000,
+   "outstanding": 56600,
+   "oldest_overdue_days": 51,
+   "usual_items": [
+    {
+     "sku": "SPRITE-750ML",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "MAAZA-1.2L",
+     "avg_boxes": 9.5
+    },
+    {
+     "sku": "SURFEXCEL-500G",
+     "avg_boxes": 8.4
+    },
+    {
+     "sku": "WAGHBAKRI-500G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "MDHGARAM-50G",
+     "avg_boxes": 8.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-033",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Chauhan Super Mart",
+   "owner_name": "Deepak Chauhan",
+   "area": "Mayur Vihar",
+   "aliases": [
+    "chauhan super",
+    "chauhan ji ki dukaan",
+    "चौहान Super Mart"
+   ],
+   "credit_limit": 30000,
+   "outstanding": 18700,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "SPRITE-2L",
+     "avg_boxes": 5.2
+    },
+    {
+     "sku": "DETTOL-125G",
+     "avg_boxes": 6.8
+    },
+    {
+     "sku": "KURKURE-40G",
+     "avg_boxes": 5.6
+    },
+    {
+     "sku": "CATCHHALDI-200G",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "ARIEL-1KG",
+     "avg_boxes": 7.9
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-034",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Jain Provision Store",
+   "owner_name": "Sunil Jain",
+   "area": "Gurgaon Sector 14",
+   "aliases": [
+    "jain provision",
+    "jain ji ki dukaan",
+    "जैन Provision Store"
+   ],
+   "credit_limit": 100000,
+   "outstanding": 15900,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "DETTOL-125G",
+     "avg_boxes": 8.4
+    },
+    {
+     "sku": "SANTOOR-4X100G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "PARLEG-800G",
+     "avg_boxes": 8.0
+    },
+    {
+     "sku": "CINTHOL-100G",
+     "avg_boxes": 5.9
+    },
+    {
+     "sku": "CLOSEUP-150G",
+     "avg_boxes": 5.7
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-035",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Bansal General Store",
+   "owner_name": "Sanjay Bansal",
+   "area": "Laxmi Nagar",
+   "aliases": [
+    "bansal general",
+    "bansal ji ki dukaan",
+    "बंसल General Store"
+   ],
+   "credit_limit": 140000,
+   "outstanding": 84200,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "MAGGI-140G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "TAJMAHAL-500G",
+     "avg_boxes": 8.0
+    },
+    {
+     "sku": "DABURRED-100G",
+     "avg_boxes": 8.1
+    },
+    {
+     "sku": "PEPSI-250ML",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "LIFEBUOY-100G",
+     "avg_boxes": 9.3
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-036",
+   "beat_id": "B-DEL-3",
+   "status": "active",
+   "name": "Yadav Provision Store",
+   "owner_name": "Manoj Yadav",
+   "area": "Sector 12 Noida",
+   "aliases": [
+    "yadav provision",
+    "yadav ji ki dukaan",
+    "यादव Provision Store"
+   ],
+   "credit_limit": 130000,
+   "outstanding": 93400,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "KITCHENKING-50G",
+     "avg_boxes": 7.7
+    },
+    {
+     "sku": "CLOSEUP-150G",
+     "avg_boxes": 8.5
+    },
+    {
+     "sku": "DABURRED-100G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "MAAZA-250ML",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "SURFEXCEL-4KG",
+     "avg_boxes": 6.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-037",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Ganesh Departmental Store",
+   "owner_name": "Ganesh",
+   "area": "Mylapore",
+   "aliases": [
+    "ganesh departmental",
+    "ganesh kadai",
+    "கணேஷ் கடை"
+   ],
+   "credit_limit": 20000,
+   "outstanding": 15300,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "LIFEBUOY-100G",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "LIMCA-250ML",
+     "avg_boxes": 4.6
+    },
+    {
+     "sku": "MAAZA-600ML",
+     "avg_boxes": 8.2
+    },
+    {
+     "sku": "ARIEL-1KG",
+     "avg_boxes": 7.6
+    },
+    {
+     "sku": "YIPPEE-70G",
+     "avg_boxes": 6.9
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-038",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Senthil Departmental Store",
+   "owner_name": "Senthil",
+   "area": "Anna Nagar",
+   "aliases": [
+    "senthil departmental",
+    "senthil kadai",
+    "செந்தில் கடை"
+   ],
+   "credit_limit": 150000,
+   "outstanding": 102500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "TATATEA-500G",
+     "avg_boxes": 6.4
+    },
+    {
+     "sku": "LIMCA-250ML",
+     "avg_boxes": 6.8
+    },
+    {
+     "sku": "PARLEG-250G",
+     "avg_boxes": 7.6
+    },
+    {
+     "sku": "VIM-300G",
+     "avg_boxes": 8.6
+    },
+    {
+     "sku": "SENSODYNE-70G",
+     "avg_boxes": 9.3
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-039",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Lakshmi Stores",
+   "owner_name": "Lakshmi",
+   "area": "T Nagar",
+   "aliases": [
+    "lakshmi stores",
+    "lakshmi kadai",
+    "லட்சுமி கடை"
+   ],
+   "credit_limit": 30000,
+   "outstanding": 26800,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "BINGO-72G",
+     "avg_boxes": 5.7
+    },
+    {
+     "sku": "GOODDAY-200G",
+     "avg_boxes": 6.7
+    },
+    {
+     "sku": "TATATEA-1KG",
+     "avg_boxes": 7.8
+    },
+    {
+     "sku": "SANTOOR-100G",
+     "avg_boxes": 7.0
+    },
+    {
+     "sku": "DARKFAN-300G",
+     "avg_boxes": 9.3
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-040",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Saravana Provisions",
+   "owner_name": "Saravana",
+   "area": "Anna Nagar",
+   "aliases": [
+    "saravana provisions",
+    "saravana kadai",
+    "சரவணா கடை"
+   ],
+   "credit_limit": 40000,
+   "outstanding": 10500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "CLOSEUP-80G",
+     "avg_boxes": 6.1
+    },
+    {
+     "sku": "PARLEG-250G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "BINGO-72G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "HIDESEEK-200G",
+     "avg_boxes": 5.6
+    },
+    {
+     "sku": "UNCLECHIPPS-55G",
+     "avg_boxes": 8.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-041",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Murugan Stores",
+   "owner_name": "S. Murugan",
+   "area": "T Nagar",
+   "credit_limit": 100000,
+   "outstanding": 25000,
+   "oldest_overdue_days": 0,
+   "aliases": [
+    "murugan stores",
+    "murugan kadai",
+    "முருகன் ஸ்டோர்ஸ்",
+    "முருகன் கடை"
+   ],
+   "usual_items": [
+    {
+     "sku": "MONACO-200G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "TOPRAMEN-280G",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "DETTOL-125G",
+     "avg_boxes": 8.8
+    },
+    {
+     "sku": "SUNDROP-1L",
+     "avg_boxes": 8.5
+    },
+    {
+     "sku": "SPRITE-2L",
+     "avg_boxes": 6.7
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-042",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Anand Provisions",
+   "owner_name": "Anand",
+   "area": "T Nagar",
+   "aliases": [
+    "anand provisions",
+    "anand kadai",
+    "ஆனந்த் கடை"
+   ],
+   "credit_limit": 140000,
+   "outstanding": 53700,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "PEPSI-250ML",
+     "avg_boxes": 7.6
+    },
+    {
+     "sku": "KURKURE-40G",
+     "avg_boxes": 4.5
+    },
+    {
+     "sku": "KITCHENKING-50G",
+     "avg_boxes": 5.8
+    },
+    {
+     "sku": "ARIEL-500G",
+     "avg_boxes": 6.0
+    },
+    {
+     "sku": "BINGO-72G",
+     "avg_boxes": 6.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-043",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Ganesh Super Market",
+   "owner_name": "Ganesh",
+   "area": "Tambaram",
+   "aliases": [
+    "ganesh super",
+    "ganesh kadai",
+    "கணேஷ் கடை"
+   ],
+   "credit_limit": 30000,
+   "outstanding": 26000,
+   "oldest_overdue_days": 77,
+   "usual_items": [
+    {
+     "sku": "PEPSODENT-100G",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "TAJMAHAL-250G",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "BOURBON-150G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "REDLABEL-1KG",
+     "avg_boxes": 7.8
+    },
+    {
+     "sku": "UNCLECHIPPS-55G",
+     "avg_boxes": 7.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-044",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Raja Stores",
+   "owner_name": "Raja",
+   "area": "Tambaram",
+   "aliases": [
+    "raja stores",
+    "raja kadai",
+    "ராஜா கடை"
+   ],
+   "credit_limit": 110000,
+   "outstanding": 66500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "DHARA-1L",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "TATATEA-500G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "GOODDAY-60G",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "CLOSEUP-150G",
+     "avg_boxes": 6.8
+    },
+    {
+     "sku": "ARIEL-2KG",
+     "avg_boxes": 6.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-045",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Balaji Departmental Store",
+   "owner_name": "Balaji",
+   "area": "Mylapore",
+   "aliases": [
+    "balaji departmental",
+    "balaji kadai",
+    "பாலாஜி கடை"
+   ],
+   "credit_limit": 90000,
+   "outstanding": 66300,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "SAFFOLA-5L",
+     "avg_boxes": 8.7
+    },
+    {
+     "sku": "WHEEL-2KG",
+     "avg_boxes": 5.0
+    },
+    {
+     "sku": "DETTOL-75G",
+     "avg_boxes": 7.6
+    },
+    {
+     "sku": "BINGO-72G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "MDHGARAM-100G",
+     "avg_boxes": 6.2
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-046",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Selvam Stores",
+   "owner_name": "Selvam",
+   "area": "Velachery",
+   "aliases": [
+    "selvam stores",
+    "selvam kadai",
+    "செல்வம் கடை"
+   ],
+   "credit_limit": 40000,
+   "outstanding": 10400,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "BINGO-72G",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "KITCHENKING-50G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "VIM-155G",
+     "avg_boxes": 6.2
+    },
+    {
+     "sku": "VIM-500G",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "MAGGI-70G",
+     "avg_boxes": 7.3
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-047",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Saravana Stores",
+   "owner_name": "Saravana",
+   "area": "Anna Nagar",
+   "aliases": [
+    "saravana stores",
+    "saravana kadai",
+    "சரவணா கடை"
+   ],
+   "credit_limit": 110000,
+   "outstanding": 84600,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "MARIE-250G",
+     "avg_boxes": 7.7
+    },
+    {
+     "sku": "THUMSUP-750ML",
+     "avg_boxes": 8.7
+    },
+    {
+     "sku": "UNCLECHIPPS-55G",
+     "avg_boxes": 6.0
+    },
+    {
+     "sku": "PEPSI-750ML",
+     "avg_boxes": 4.6
+    },
+    {
+     "sku": "SUNDROP-1L",
+     "avg_boxes": 5.7
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-048",
+   "beat_id": "B-CHE-1",
+   "status": "active",
+   "name": "Anand Stores",
+   "owner_name": "Anand",
+   "area": "Anna Nagar",
+   "aliases": [
+    "anand stores",
+    "anand kadai",
+    "ஆனந்த் கடை"
+   ],
+   "credit_limit": 100000,
+   "outstanding": 58900,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "THUMSUP-2L",
+     "avg_boxes": 6.1
+    },
+    {
+     "sku": "SENSODYNE-70G",
+     "avg_boxes": 9.1
+    },
+    {
+     "sku": "BOURBON-60G",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "UNCLECHIPPS-27G",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "HIDESEEK-100G",
+     "avg_boxes": 6.1
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-049",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Kumar Stores",
+   "owner_name": "Kumar",
+   "area": "T Nagar",
+   "aliases": [
+    "kumar stores",
+    "kumar kadai",
+    "குமார் கடை"
+   ],
+   "credit_limit": 150000,
+   "outstanding": 23600,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "CLOSEUP-150G",
+     "avg_boxes": 4.2
+    },
+    {
+     "sku": "LUX-100G",
+     "avg_boxes": 6.6
+    },
+    {
+     "sku": "SURFEXCEL-4KG",
+     "avg_boxes": 7.8
+    },
+    {
+     "sku": "TATATEA-1KG",
+     "avg_boxes": 8.1
+    },
+    {
+     "sku": "LAYS-26G",
+     "avg_boxes": 6.7
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-050",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Kumar Provisions",
+   "owner_name": "Kumar",
+   "area": "Tambaram",
+   "aliases": [
+    "kumar provisions",
+    "kumar kadai",
+    "குமார் கடை"
+   ],
+   "credit_limit": 90000,
+   "outstanding": 65200,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "FROOTI-125ML",
+     "avg_boxes": 8.1
+    },
+    {
+     "sku": "TOPRAMEN-280G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "MONACO-75G",
+     "avg_boxes": 8.0
+    },
+    {
+     "sku": "DETTOL-125G",
+     "avg_boxes": 6.4
+    },
+    {
+     "sku": "MARIE-120G",
+     "avg_boxes": 7.3
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-051",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Raja Provisions",
+   "owner_name": "Raja",
+   "area": "Anna Nagar",
+   "aliases": [
+    "raja provisions",
+    "raja kadai",
+    "ராஜா கடை"
+   ],
+   "credit_limit": 20000,
+   "outstanding": 11400,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "TAJMAHAL-500G",
+     "avg_boxes": 5.8
+    },
+    {
+     "sku": "LIFEBUOY-100G",
+     "avg_boxes": 5.0
+    },
+    {
+     "sku": "REDLABEL-1KG",
+     "avg_boxes": 5.2
+    },
+    {
+     "sku": "BINGO-36G",
+     "avg_boxes": 6.1
+    },
+    {
+     "sku": "DARKFAN-75G",
+     "avg_boxes": 5.9
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-052",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Lakshmi Super Market",
+   "owner_name": "Lakshmi",
+   "area": "Tambaram",
+   "aliases": [
+    "lakshmi super",
+    "lakshmi kadai",
+    "லட்சுமி கடை"
+   ],
+   "credit_limit": 30000,
+   "outstanding": 3400,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "PEPSODENT-100G",
+     "avg_boxes": 8.1
+    },
+    {
+     "sku": "MONACO-75G",
+     "avg_boxes": 10.1
+    },
+    {
+     "sku": "KURKURE-40G",
+     "avg_boxes": 9.0
+    },
+    {
+     "sku": "THUMSUP-750ML",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "UNCLECHIPPS-27G",
+     "avg_boxes": 7.0
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-053",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Kumar Departmental Store",
+   "owner_name": "Kumar",
+   "area": "Mylapore",
+   "aliases": [
+    "kumar departmental",
+    "kumar kadai",
+    "குமார் கடை"
+   ],
+   "credit_limit": 140000,
+   "outstanding": 44900,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "MAGGI-70G",
+     "avg_boxes": 6.7
+    },
+    {
+     "sku": "GOODDAY-200G",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "SUNDROP-5L",
+     "avg_boxes": 8.0
+    },
+    {
+     "sku": "YIPPEE-70G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "BINGO-72G",
+     "avg_boxes": 7.5
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-054",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Anand Departmental Store",
+   "owner_name": "Anand",
+   "area": "Velachery",
+   "aliases": [
+    "anand departmental",
+    "anand kadai",
+    "ஆனந்த் கடை"
+   ],
+   "credit_limit": 130000,
+   "outstanding": 64200,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "SPRITE-750ML",
+     "avg_boxes": 5.8
+    },
+    {
+     "sku": "MAGGI-140G",
+     "avg_boxes": 4.6
+    },
+    {
+     "sku": "HIDESEEK-200G",
+     "avg_boxes": 7.0
+    },
+    {
+     "sku": "TIDE-1KG",
+     "avg_boxes": 5.7
+    },
+    {
+     "sku": "PEPSI-250ML",
+     "avg_boxes": 5.1
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-055",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Murugan Departmental Store",
+   "owner_name": "Murugan",
+   "area": "T Nagar",
+   "aliases": [
+    "murugan departmental",
+    "murugan kadai",
+    "முருகன் கடை"
+   ],
+   "credit_limit": 140000,
+   "outstanding": 25400,
+   "oldest_overdue_days": 53,
+   "usual_items": [
+    {
+     "sku": "EVERESTCHILLI-100G",
+     "avg_boxes": 9.0
+    },
+    {
+     "sku": "PEPSI-2L",
+     "avg_boxes": 7.5
+    },
+    {
+     "sku": "FROOTI-125ML",
+     "avg_boxes": 7.0
+    },
+    {
+     "sku": "MONACO-75G",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "LUX-100G",
+     "avg_boxes": 8.6
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-056",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Selvam Departmental Store",
+   "owner_name": "Selvam",
+   "area": "Adyar",
+   "aliases": [
+    "selvam departmental",
+    "selvam kadai",
+    "செல்வம் கடை"
+   ],
+   "credit_limit": 90000,
+   "outstanding": 47000,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "REDLABEL-500G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "GOODDAY-200G",
+     "avg_boxes": 6.4
+    },
+    {
+     "sku": "DHARA-5L",
+     "avg_boxes": 5.9
+    },
+    {
+     "sku": "DARKFAN-75G",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "MONACO-75G",
+     "avg_boxes": 8.1
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-057",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Selvam Super Market",
+   "owner_name": "Selvam",
+   "area": "Anna Nagar",
+   "aliases": [
+    "selvam super",
+    "selvam kadai",
+    "செல்வம் கடை"
+   ],
+   "credit_limit": 50000,
+   "outstanding": 19700,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "COLGATE-300G",
+     "avg_boxes": 7.3
+    },
+    {
+     "sku": "VIM-300G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "PEPSI-750ML",
+     "avg_boxes": 5.9
+    },
+    {
+     "sku": "TAJMAHAL-500G",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "CHINGS-150G",
+     "avg_boxes": 7.7
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-058",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Kumar Super Market",
+   "owner_name": "Kumar",
+   "area": "Anna Nagar",
+   "aliases": [
+    "kumar super",
+    "kumar kadai",
+    "குமார் கடை"
+   ],
+   "credit_limit": 60000,
+   "outstanding": 38500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "ARIEL-1KG",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "CATCHHALDI-100G",
+     "avg_boxes": 9.8
+    },
+    {
+     "sku": "SAFFOLA-1L",
+     "avg_boxes": 5.8
+    },
+    {
+     "sku": "LIMCA-750ML",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "CATCHHALDI-200G",
+     "avg_boxes": 7.5
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-059",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Ganesh Stores",
+   "owner_name": "Ganesh",
+   "area": "Adyar",
+   "aliases": [
+    "ganesh stores",
+    "ganesh kadai",
+    "கணேஷ் கடை"
+   ],
+   "credit_limit": 110000,
+   "outstanding": 74900,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "PARLEG-250G",
+     "avg_boxes": 7.9
+    },
+    {
+     "sku": "SENSODYNE-70G",
+     "avg_boxes": 7.1
+    },
+    {
+     "sku": "VIM-500G",
+     "avg_boxes": 7.2
+    },
+    {
+     "sku": "DABURRED-100G",
+     "avg_boxes": 9.2
+    },
+    {
+     "sku": "SANTOOR-100G",
+     "avg_boxes": 6.3
+    }
+   ]
+  },
+  {
+   "retailer_id": "R-060",
+   "beat_id": "B-CHE-2",
+   "status": "active",
+   "name": "Balaji Provisions",
+   "owner_name": "Balaji",
+   "area": "Adyar",
+   "aliases": [
+    "balaji provisions",
+    "balaji kadai",
+    "பாலாஜி கடை"
+   ],
+   "credit_limit": 110000,
+   "outstanding": 72500,
+   "oldest_overdue_days": 0,
+   "usual_items": [
+    {
+     "sku": "LAYS-52G",
+     "avg_boxes": 7.4
+    },
+    {
+     "sku": "PEPSI-250ML",
+     "avg_boxes": 8.1
+    },
+    {
+     "sku": "CLOSEUP-150G",
+     "avg_boxes": 8.0
+    },
+    {
+     "sku": "VIM-500G",
+     "avg_boxes": 6.9
+    },
+    {
+     "sku": "THUMSUP-250ML",
+     "avg_boxes": 7.0
+    }
+   ]
+  }
+ ],
+ "inventory": [
+  {
+   "sku": "PARLEG-70G",
+   "available": 85,
+   "reserved": 0
+  },
+  {
+   "sku": "PARLEG-250G",
+   "available": 93,
+   "reserved": 0
+  },
+  {
+   "sku": "PARLEG-800G",
+   "available": 568,
+   "reserved": 0
+  },
+  {
+   "sku": "MONACO-75G",
+   "available": 494,
+   "reserved": 0
+  },
+  {
+   "sku": "MONACO-200G",
+   "available": 578,
+   "reserved": 0
+  },
+  {
+   "sku": "GOODDAY-60G",
+   "available": 449,
+   "reserved": 0
+  },
+  {
+   "sku": "GOODDAY-200G",
+   "available": 484,
+   "reserved": 0
+  },
+  {
+   "sku": "GOODDAY-600G",
+   "available": 169,
+   "reserved": 0
+  },
+  {
+   "sku": "MARIE-120G",
+   "available": 94,
+   "reserved": 0
+  },
+  {
+   "sku": "MARIE-250G",
+   "available": 96,
+   "reserved": 0
+  },
+  {
+   "sku": "BOURBON-60G",
+   "available": 272,
+   "reserved": 0
+  },
+  {
+   "sku": "BOURBON-150G",
+   "available": 294,
+   "reserved": 0
+  },
+  {
+   "sku": "DARKFAN-75G",
+   "available": 228,
+   "reserved": 0
+  },
+  {
+   "sku": "DARKFAN-300G",
+   "available": 526,
+   "reserved": 0
+  },
+  {
+   "sku": "HIDESEEK-100G",
+   "available": 275,
+   "reserved": 0
+  },
+  {
+   "sku": "HIDESEEK-200G",
+   "available": 0,
+   "reserved": 0
+  },
+  {
+   "sku": "KRACKJACK-60G",
+   "available": 102,
+   "reserved": 0
+  },
+  {
+   "sku": "KRACKJACK-200G",
+   "available": 236,
+   "reserved": 0
+  },
+  {
+   "sku": "MAGGI-70G",
+   "available": 535,
+   "reserved": 0
+  },
+  {
+   "sku": "MAGGI-140G",
+   "available": 562,
+   "reserved": 0
+  },
+  {
+   "sku": "MAGGI-280G",
+   "available": 0,
+   "reserved": 0
+  },
+  {
+   "sku": "YIPPEE-70G",
+   "available": 30,
+   "reserved": 0
+  },
+  {
+   "sku": "YIPPEE-240G",
+   "available": 481,
+   "reserved": 0
+  },
+  {
+   "sku": "TOPRAMEN-70G",
+   "available": 0,
+   "reserved": 0
+  },
+  {
+   "sku": "TOPRAMEN-280G",
+   "available": 522,
+   "reserved": 0
+  },
+  {
+   "sku": "CHINGS-150G",
+   "available": 587,
+   "reserved": 0
+  },
+  {
+   "sku": "SURFEXCEL-500G",
+   "available": 377,
+   "reserved": 0
+  },
+  {
+   "sku": "SURFEXCEL-1KG",
+   "available": 0,
+   "reserved": 0
+  },
+  {
+   "sku": "SURFEXCEL-4KG",
+   "available": 4,
+   "reserved": 0
+  },
+  {
+   "sku": "ARIEL-500G",
+   "available": 579,
+   "reserved": 0
+  },
+  {
+   "sku": "ARIEL-1KG",
+   "available": 142,
+   "reserved": 0
+  },
+  {
+   "sku": "ARIEL-2KG",
+   "available": 512,
+   "reserved": 0
+  },
+  {
+   "sku": "TIDE-500G",
+   "available": 145,
+   "reserved": 0
+  },
+  {
+   "sku": "TIDE-1KG",
+   "available": 507,
+   "reserved": 0
+  },
+  {
+   "sku": "RIN-500G",
+   "available": 199,
+   "reserved": 0
+  },
+  {
+   "sku": "RIN-1KG",
+   "available": 435,
+   "reserved": 0
+  },
+  {
+   "sku": "WHEEL-500G",
+   "available": 526,
+   "reserved": 0
+  },
+  {
+   "sku": "WHEEL-1KG",
+   "available": 0,
+   "reserved": 0
+  },
+  {
+   "sku": "WHEEL-2KG",
+   "available": 528,
+   "reserved": 0
+  },
+  {
+   "sku": "VIM-155G",
+   "available": 304,
+   "reserved": 0
+  },
+  {
+   "sku": "VIM-300G",
+   "available": 427,
+   "reserved": 0
+  },
+  {
+   "sku": "VIM-500G",
+   "available": 559,
+   "reserved": 0
+  },
+  {
+   "sku": "DOVE-100G",
+   "available": 380,
+   "reserved": 0
+  },
+  {
+   "sku": "DOVE-3X100G",
+   "available": 479,
+   "reserved": 0
+  },
+  {
+   "sku": "LUX-100G",
+   "available": 448,
+   "reserved": 0
+  },
+  {
+   "sku": "LUX-4X100G",
+   "available": 245,
+   "reserved": 0
+  },
+  {
+   "sku": "LIFEBUOY-100G",
+   "available": 369,
+   "reserved": 0
+  },
+  {
+   "sku": "LIFEBUOY-4X100G",
+   "available": 168,
+   "reserved": 0
+  },
+  {
+   "sku": "DETTOL-75G",
+   "available": 212,
+   "reserved": 0
+  },
+  {
+   "sku": "DETTOL-125G",
+   "available": 240,
+   "reserved": 0
+  },
+  {
+   "sku": "SANTOOR-100G",
+   "available": 183,
+   "reserved": 0
+  },
+  {
+   "sku": "SANTOOR-4X100G",
+   "available": 585,
+   "reserved": 0
+  },
+  {
+   "sku": "CINTHOL-100G",
+   "available": 294,
+   "reserved": 0
+  },
+  {
+   "sku": "COLGATE-100G",
+   "available": 98,
+   "reserved": 0
+  },
+  {
+   "sku": "COLGATE-200G",
+   "available": 347,
+   "reserved": 0
+  },
+  {
+   "sku": "COLGATE-300G",
+   "available": 242,
+   "reserved": 0
+  },
+  {
+   "sku": "CLOSEUP-80G",
+   "available": 595,
+   "reserved": 0
+  },
+  {
+   "sku": "CLOSEUP-150G",
+   "available": 1,
+   "reserved": 0
+  },
+  {
+   "sku": "PEPSODENT-100G",
+   "available": 312,
+   "reserved": 0
+  },
+  {
+   "sku": "PEPSODENT-200G",
+   "available": 309,
+   "reserved": 0
+  },
+  {
+   "sku": "DABURRED-100G",
+   "available": 428,
+   "reserved": 0
+  },
+  {
+   "sku": "DABURRED-200G",
+   "available": 127,
+   "reserved": 0
+  },
+  {
+   "sku": "REDLABEL-250G",
+   "available": 353,
+   "reserved": 0
+  },
+  {
+   "sku": "REDLABEL-500G",
+   "available": 186,
+   "reserved": 0
+  },
+  {
+   "sku": "REDLABEL-1KG",
+   "available": 528,
+   "reserved": 0
+  },
+  {
+   "sku": "TATATEA-250G",
+   "available": 193,
+   "reserved": 0
+  },
+  {
+   "sku": "TATATEA-500G",
+   "available": 184,
+   "reserved": 0
+  },
+  {
+   "sku": "TATATEA-1KG",
+   "available": 4,
+   "reserved": 0
+  },
+  {
+   "sku": "TAJMAHAL-250G",
+   "available": 122,
+   "reserved": 0
+  },
+  {
+   "sku": "TAJMAHAL-500G",
+   "available": 251,
+   "reserved": 0
+  },
+  {
+   "sku": "WAGHBAKRI-250G",
+   "available": 290,
+   "reserved": 0
+  },
+  {
+   "sku": "WAGHBAKRI-500G",
+   "available": 240,
+   "reserved": 0
+  },
+  {
+   "sku": "THUMSUP-250ML",
+   "available": 532,
+   "reserved": 0
+  },
+  {
+   "sku": "THUMSUP-750ML",
+   "available": 590,
+   "reserved": 0
+  },
+  {
+   "sku": "THUMSUP-2L",
+   "available": 181,
+   "reserved": 0
+  },
+  {
+   "sku": "FROOTI-125ML",
+   "available": 452,
+   "reserved": 0
+  },
+  {
+   "sku": "FROOTI-600ML",
+   "available": 221,
+   "reserved": 0
+  },
+  {
+   "sku": "MAAZA-250ML",
+   "available": 286,
+   "reserved": 0
+  },
+  {
+   "sku": "MAAZA-600ML",
+   "available": 505,
+   "reserved": 0
+  },
+  {
+   "sku": "MAAZA-1.2L",
+   "available": 86,
+   "reserved": 0
+  },
+  {
+   "sku": "SPRITE-250ML",
+   "available": 565,
+   "reserved": 0
+  },
+  {
+   "sku": "SPRITE-750ML",
+   "available": 597,
+   "reserved": 0
+  },
+  {
+   "sku": "SPRITE-2L",
+   "available": 352,
+   "reserved": 0
+  },
+  {
+   "sku": "PEPSI-250ML",
+   "available": 504,
+   "reserved": 0
+  },
+  {
+   "sku": "PEPSI-750ML",
+   "available": 331,
+   "reserved": 0
+  },
+  {
+   "sku": "PEPSI-2L",
+   "available": 511,
+   "reserved": 0
+  },
+  {
+   "sku": "LIMCA-250ML",
+   "available": 221,
+   "reserved": 0
+  },
+  {
+   "sku": "LIMCA-750ML",
+   "available": 503,
+   "reserved": 0
+  },
+  {
+   "sku": "SENSODYNE-70G",
+   "available": 549,
+   "reserved": 0
+  },
+  {
+   "sku": "SENSODYNE-150G",
+   "available": 450,
+   "reserved": 0
+  },
+  {
+   "sku": "UNCLECHIPPS-27G",
+   "available": 533,
+   "reserved": 0
+  },
+  {
+   "sku": "UNCLECHIPPS-55G",
+   "available": 90,
+   "reserved": 0
+  },
+  {
+   "sku": "LAYS-26G",
+   "available": 151,
+   "reserved": 0
+  },
+  {
+   "sku": "LAYS-52G",
+   "available": 3,
+   "reserved": 0
+  },
+  {
+   "sku": "LAYS-90G",
+   "available": 248,
+   "reserved": 0
+  },
+  {
+   "sku": "KURKURE-40G",
+   "available": 482,
+   "reserved": 0
+  },
+  {
+   "sku": "KURKURE-90G",
+   "available": 234,
+   "reserved": 0
+  },
+  {
+   "sku": "BINGO-36G",
+   "available": 139,
+   "reserved": 0
+  },
+  {
+   "sku": "BINGO-72G",
+   "available": 382,
+   "reserved": 0
+  },
+  {
+   "sku": "HALDIRAM-200G",
+   "available": 391,
+   "reserved": 0
+  },
+  {
+   "sku": "HALDIRAM-400G",
+   "available": 401,
+   "reserved": 0
+  },
+  {
+   "sku": "FORTUNE-1L",
+   "available": 88,
+   "reserved": 0
+  },
+  {
+   "sku": "FORTUNE-5L",
+   "available": 230,
+   "reserved": 0
+  },
+  {
+   "sku": "SAFFOLA-1L",
+   "available": 536,
+   "reserved": 0
+  },
+  {
+   "sku": "SAFFOLA-5L",
+   "available": 532,
+   "reserved": 0
+  },
+  {
+   "sku": "DHARA-1L",
+   "available": 494,
+   "reserved": 0
+  },
+  {
+   "sku": "DHARA-5L",
+   "available": 388,
+   "reserved": 0
+  },
+  {
+   "sku": "SUNDROP-1L",
+   "available": 5,
+   "reserved": 0
+  },
+  {
+   "sku": "SUNDROP-5L",
+   "available": 209,
+   "reserved": 0
+  },
+  {
+   "sku": "CATCHHALDI-100G",
+   "available": 370,
+   "reserved": 0
+  },
+  {
+   "sku": "CATCHHALDI-200G",
+   "available": 399,
+   "reserved": 0
+  },
+  {
+   "sku": "KITCHENKING-50G",
+   "available": 243,
+   "reserved": 0
+  },
+  {
+   "sku": "KITCHENKING-100G",
+   "available": 5,
+   "reserved": 0
+  },
+  {
+   "sku": "MDHGARAM-50G",
+   "available": 391,
+   "reserved": 0
+  },
+  {
+   "sku": "MDHGARAM-100G",
+   "available": 597,
+   "reserved": 0
+  },
+  {
+   "sku": "EVERESTCHILLI-100G",
+   "available": 141,
+   "reserved": 0
+  },
+  {
+   "sku": "EVERESTCHILLI-200G",
+   "available": 345,
+   "reserved": 0
+  },
+  {
+   "sku": "TATASALT-1KG",
+   "available": 442,
+   "reserved": 0
+  }
+ ],
+ "schemes": [
+  {
+   "scheme_id": "S1",
+   "name": "Parle-G 70g: 10 boxes + 1 free",
+   "type": "free_goods",
+   "sku": "PARLEG-70G",
+   "min_boxes": 10,
+   "free_boxes": 1
+  },
+  {
+   "scheme_id": "S2",
+   "name": "5% off detergents above Rs 5,000",
+   "type": "percent",
+   "category": "detergent",
+   "min_value": 5000,
+   "pct": 5
+  },
+  {
+   "scheme_id": "S3",
+   "name": "Maggi 70g: 5 cartons + 2 boxes free",
+   "type": "free_goods",
+   "sku": "MAGGI-70G",
+   "min_boxes": 60,
+   "free_boxes": 2
+  },
+  {
+   "scheme_id": "S4",
+   "name": "Colgate 3% off on 10+ boxes",
+   "type": "percent",
+   "brand": "Colgate",
+   "min_boxes": 10,
+   "pct": 3
+  }
+ ],
+ "reps": [
+  {
+   "rep_id": "rep1",
+   "name": "Ramesh",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "beat_ids": [
+    "B-DEL-1"
+   ],
+   "manager_id": "mgr1"
+  },
+  {
+   "rep_id": "rep2",
+   "name": "Suresh",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "beat_ids": [
+    "B-DEL-2"
+   ],
+   "manager_id": "mgr1"
+  },
+  {
+   "rep_id": "rep3",
+   "name": "Vikas",
+   "languages": [
+    "hi",
+    "en"
+   ],
+   "beat_ids": [
+    "B-DEL-3"
+   ],
+   "manager_id": "mgr1"
+  },
+  {
+   "rep_id": "rep4",
+   "name": "Priya",
+   "languages": [
+    "ta",
+    "en"
+   ],
+   "beat_ids": [
+    "B-CHE-1"
+   ],
+   "manager_id": "mgr2"
+  },
+  {
+   "rep_id": "rep5",
+   "name": "Karthik",
+   "languages": [
+    "ta",
+    "en"
+   ],
+   "beat_ids": [
+    "B-CHE-2"
+   ],
+   "manager_id": "mgr2"
+  }
+ ],
+ "managers": [
+  {
+   "manager_id": "mgr1",
+   "name": "Anil",
+   "area": "Delhi NCR"
+  },
+  {
+   "manager_id": "mgr2",
+   "name": "Lakshmi",
+   "area": "Chennai"
+  }
+ ],
+ "orders": [
+  {
+   "order_id": "O-SEED01",
+   "retailer_id": "R-022",
+   "rep_id": "rep2",
+   "session_id": "seed",
+   "status": "PLACED",
+   "placed_hours_ago": 3,
+   "lines": [
+    {
+     "sku": "PARLEG-70G",
+     "boxes": 10
+    },
+    {
+     "sku": "MAGGI-70G",
+     "boxes": 24
+    },
+    {
+     "sku": "LUX-100G",
+     "boxes": 6
+    }
+   ]
+  }
+ ]
+}
