@@ -1,89 +1,64 @@
-import { StrictMode, useState } from "react";
+import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
 import "./index.css";
-import { useVoiceSession } from "./useVoiceSession";
+import Demo from "./Demo";
+import Manager from "./Manager";
+import Ops from "./Ops";
+import Rep from "./Rep";
+import { Icon, Logo, type IconName } from "./ui";
 
-// Phase 3 voice test page. Routes /rep /manager /ops /demo come in Phase 6.
-function VoiceTest() {
-  const { status, captions, latencyMs, error, order, toolLog, start, stop, sendText } = useVoiceSession();
-  const [text, setText] = useState("");
-  const on = status !== "idle";
-  const badge = latencyMs === null ? "bg-gray-300" : latencyMs < 1000 ? "bg-green-500" : latencyMs < 2000 ? "bg-amber-500" : "bg-red-500";
+const ROLES: { to: string; title: string; text: string; icon: IconName; cta: string }[] = [
+  { to: "/rep", title: "Rep app", text: "Take orders by voice at the shop counter. Hindi, Tamil or English.", icon: "mic", cta: "Open on your phone" },
+  { to: "/manager", title: "Manager console", text: "Approve credit, overdue and discount exceptions in one tap.", icon: "shield", cta: "Review approvals" },
+  { to: "/ops", title: "Operations", text: "Watch every agent action live, with reply times and today's numbers.", icon: "dashboard", cta: "See activity" },
+  { to: "/demo", title: "Demo layout", text: "Phone, activity and approvals side by side for the 1080p recording.", icon: "monitor", cta: "Open demo" },
+];
 
+function Home() {
   return (
-    <main className="mx-auto flex h-dvh max-w-md flex-col gap-3 p-4">
-      <header className="flex items-center justify-between">
-        <h1 className="text-lg font-semibold">Aadesh AI</h1>
-        <span className="text-sm text-gray-500">{status}</span>
-        <span className={`rounded-full px-3 py-1 text-sm text-white ${badge}`}>
-          {latencyMs === null ? "–" : `${(latencyMs / 1000).toFixed(1)} s`}
-        </span>
-      </header>
-
-      {error && <p role="alert" className="rounded-lg bg-amber-100 px-3 py-2 text-sm text-amber-900">{error}</p>}
-
-      {order && (
-        <section className="rounded-xl border p-3 text-sm" aria-label="Draft order">
-          <div className="flex justify-between font-semibold">
-            <span>{order.shop}</span>
-            <span className="text-gray-500">{order.status}</span>
-          </div>
-          {order.lines.map((l) => {
-            const stock = order.issues.find((i) => i.data.sku === l.sku && i.code.startsWith("STOCK"));
-            return (
-              <div key={l.sku} className="flex justify-between py-0.5">
-                <span>
-                  {l.qty} {l.name}
-                  {l.free_boxes > 0 && <span className="text-green-700"> +{l.free_boxes} free</span>}
-                  {stock && <span className="ml-1 rounded bg-red-100 px-1 text-red-700">{stock.code === "STOCK_OUT" ? "out" : "short"}</span>}
-                </span>
-                <span>₹{l.line_total.toLocaleString("en-IN")}</span>
-              </div>
-            );
-          })}
-          <div className="mt-1 flex justify-between border-t pt-1 font-semibold">
-            <span>Total · delivery {order.delivery_date}</span>
-            <span>₹{order.total.toLocaleString("en-IN")}</span>
-          </div>
-        </section>
-      )}
-
-      <section className="flex flex-1 flex-col gap-2 overflow-y-auto">
-        {captions.map((c, i) => (
-          <p key={i} className={`max-w-[80%] rounded-2xl px-3 py-2 ${c.role === "user" ? "self-end bg-blue-600 text-white" : "self-start bg-gray-100"} ${c.final ? "" : "opacity-60"}`}>
-            {c.text}
+    <main className="min-h-dvh bg-ink text-white">
+      <div className="mx-auto flex max-w-5xl flex-col gap-10 px-5 py-12 md:py-20">
+        <div className="flex flex-col gap-5">
+          <Logo size={56} />
+          <h1 className="max-w-2xl text-4xl font-extrabold leading-tight md:text-5xl">
+            Speak the order. <span className="text-blue-400">Aadesh</span> does the rest.
+          </h1>
+          <p className="max-w-xl text-lg text-white/70">
+            A voice agent for FMCG field reps: it finds the shop and products, checks stock, credit and offers,
+            reads the order back and places it in the distributor system.
           </p>
-        ))}
-      </section>
-
-      {toolLog.length > 0 && (
-        <details className="text-xs text-gray-600">
-          <summary>Action log ({toolLog.length})</summary>
-          {toolLog.map((t, i) => (
-            <div key={i} className={t.status === "error" ? "text-red-700" : ""}>
-              {t.name} · {t.ms} ms · {t.summary}
-            </div>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {ROLES.map((r) => (
+            <Link key={r.to} to={r.to}
+              className="group flex flex-col gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 transition hover:border-white/25 hover:bg-white/10">
+              <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand text-white"><Icon name={r.icon} size={24} /></span>
+              <span className="text-lg font-bold">{r.title}</span>
+              <span className="text-sm text-white/65">{r.text}</span>
+              <span className="mt-auto flex items-center gap-1 text-sm font-semibold text-blue-300">
+                {r.cta}<Icon name="chevron" size={16} className="transition group-hover:translate-x-1" />
+              </span>
+            </Link>
           ))}
-        </details>
-      )}
-
-      <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (text && on) { sendText(text); setText(""); } }}>
-        <input className="flex-1 rounded-lg border px-3 py-2" placeholder="Type instead…" value={text} onChange={(e) => setText(e.target.value)} disabled={!on} />
-      </form>
-
-      <button
-        onClick={on ? stop : start}
-        className={`h-20 rounded-full text-lg font-semibold text-white ${on ? "animate-pulse bg-red-600" : "bg-blue-600"}`}
-        aria-label={on ? "Stop listening" : "Start listening"}
-      >
-        {on ? "Stop" : "Tap to talk"}
-      </button>
+        </div>
+        <p className="text-xs text-white/40">Build with Google Gemini · PS 02 · synthetic demo data</p>
+      </div>
     </main>
   );
 }
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <VoiceTest />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/rep" element={<Rep />} />
+        <Route path="/manager" element={<Manager />} />
+        <Route path="/ops" element={<Ops />} />
+        <Route path="/demo" element={<Demo />} />
+        <Route path="*" element={<Navigate to="/" />} />
+      </Routes>
+    </BrowserRouter>
   </StrictMode>,
 );

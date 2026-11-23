@@ -49,9 +49,9 @@ def test_duplicate_flagged_for_seeded_morning_order():
 
 
 def test_yes_guard():
-    for yes in ["haan sahi hai", "haan ji kar do", "yes confirm", "aama seri", "theek hai"]:
+    for yes in ["haan sahi hai", "haan ji kar do", "yes confirm", "aama seri", "theek hai", "aamam podunga", "சரி", "ஆமாம் போடுங்க"]:
         assert svc.is_clear_yes(yes), yes
-    for no in ["nahi ruko", "chahiye kya?", "haan nahi, 8 carton", "wait", "illa"]:
+    for no in ["nahi ruko", "chahiye kya?", "haan nahi, 8 carton", "wait", "illa", "vendam", "இல்லை", "aama, irunga"]:
         assert not svc.is_clear_yes(no), no
 
 
@@ -64,8 +64,31 @@ def test_units_convert_to_boxes_and_schemes_apply():
     r = svc.set_line(s, o, "PARLEG-70G", 24, "packet")  # 24 pieces = 2 boxes
     assert r["line"]["boxes"] == 2
     assert svc.set_line(s, o, "PARLEG-70G", 5, "packet")["reason"] == "NOT_WHOLE_BOXES"
+    assert svc.set_line(s, o, "MAGGI-70G", 2, "பெட்டி")["line"]["boxes"] == 2  # Tamil box
+    assert svc.set_line(s, o, "MAGGI-70G", 1, "அட்டைப்பெட்டி")["line"]["boxes"] == 12  # Tamil carton
     svc.set_line(s, o, "MAGGI-70G", 8, "carton")  # correction replaces the line
     assert [x.boxes for x in o.lines if x.sku == "MAGGI-70G"] == [96]
+
+
+def test_display_keeps_spoken_unit_for_every_product():
+    """Bug from a voice test: '4 box Surf Excel 4kg' (4 boxes/carton) showed as '1 carton'.
+    Every product x unit: card, read-back and approval sheet show what the rep said; boxes stay canonical."""
+    s, o = draft()
+    for p in s.products.values():
+        bpc, upb, multi = p.boxes_per_carton, p.units_per_box, p.boxes_per_carton > 1
+        cases = [  # (qty, unit, boxes, expected text) - spoken unit first, biggest whole bigger unit in brackets
+            (1, "box", 1, "1 box"),  # not a whole carton (or carton == box): no bracket
+            (bpc, "box", bpc, f"{bpc} box (1 carton)" if multi else f"{bpc} box"),
+            (2, "carton", 2 * bpc, "2 carton"),
+            (upb, "piece", 1, f"{upb} piece (1 box)"),
+            (upb * bpc, "piece", bpc, f"{upb * bpc} piece (1 carton)" if multi else f"{upb} piece (1 box)"),
+        ]
+        for qty, unit, boxes, want in cases:
+            r = svc.set_line(s, o, p.sku, qty, unit)
+            assert r["ok"], (p.sku, unit, r)
+            assert r["line"]["boxes"] == boxes and r["line"]["qty"] == want, (p.sku, r["line"], want)
+            summary = {x["sku"]: x["qty"] for x in svc.evaluate(s, o)["lines"]}
+            assert summary[p.sku] == want, (p.sku, summary[p.sku], want)
 
 
 def test_stock_out_offers_substitute():

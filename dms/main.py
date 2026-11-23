@@ -34,7 +34,8 @@ def get(d: dict, key: str, what: str):
 
 def product_view(p) -> dict:
     free = svc.free_stock(store, p.sku)
-    stock = "out" if free == 0 else "ok" if free >= 10 else "short"
+    # short vs the asked quantity is set_line's call; a fixed threshold here made the agent call 4 of 4 boxes "short"
+    stock = "out" if free == 0 else "ok"
     view = {"sku": p.sku, "name": f"{p.name} {p.pack_size}", "price_per_box": p.ptr,
             "units_per_box": p.units_per_box, "boxes_per_carton": p.boxes_per_carton, "stock": stock, "available": free}
     if stock != "ok":  # so the agent offers the catalogue substitute, not a guess
@@ -55,6 +56,17 @@ async def retailers_search(q: str) -> dict:
     return {"ambiguous": res["ambiguous"], "matches": [
         {"retailer_id": r["retailer_id"], "name": r["name"], "area": r["area"], "owner": r["owner_name"],
          "status": r["status"], "score": sc} for sc, r in res["matches"]]}
+
+
+@app.get("/beats/{rep_id}")
+async def beat(rep_id: str) -> dict:
+    """Today's route for the rep app: shops on the rep's beats with credit flags."""
+    rep = get(store.reps, rep_id, "rep")
+    shops = [r for r in store.retailers.values() if r.beat_id in rep["beat_ids"]]
+    return {"rep": rep["name"], "shops": [
+        {"retailer_id": r.retailer_id, "name": r.name, "area": r.area, "outstanding": r.outstanding,
+         "credit_limit": r.credit_limit, "over_limit": r.outstanding > 0.8 * r.credit_limit,
+         "overdue": r.oldest_overdue_days > svc.RULES.overdue_days} for r in shops]}
 
 
 @app.get("/retailers/{retailer_id}")
@@ -182,10 +194,11 @@ async def create_approval(body: ApprovalIn) -> dict:
 
 
 @app.get("/approvals")
-async def list_approvals(status: str = "", order_id: str = "", manager_id: str = "") -> list[dict]:
+async def list_approvals(status: str = "", order_id: str = "", manager_id: str = "", rep_id: str = "") -> list[dict]:
     items = sorted(store.approvals.values(), key=lambda a: a.created_at)
     return [svc.approval_view(store, a) for a in items if (not status or a.status == status)
-            and (not order_id or a.order_id == order_id) and (not manager_id or a.assigned_to == manager_id)]
+            and (not order_id or a.order_id == order_id) and (not manager_id or a.assigned_to == manager_id)
+            and (not rep_id or a.requested_by == rep_id)]
 
 
 @app.post("/approvals/{approval_id}/decide")
@@ -202,10 +215,15 @@ async def metrics() -> dict:
     placed = [o for o in store.orders.values() if o.status == OrderStatus.PLACED and o.placed_at
               and o.placed_at.date() == today and o.session_id != "seed"]
     automated = [o for o in placed if not o.approval_ids]
+    lat = sorted(e["latency_ms"] for e in store.events if e["kind"] == "turn" and e.get("latency_ms"))
+    pct = lambda p: lat[min(int(len(lat) * p), len(lat) - 1)] if lat else None  # noqa: E731
     return {"orders_placed_today": len(placed), "value_today": sum(o.total for o in placed),
             "automation_rate": round(len(automated) / len(placed), 2) if placed else None,
             "pending_approvals": sum(a.status == "PENDING" for a in store.approvals.values()),
-            "exceptions_caught": sum(len(o.issues) for o in store.orders.values() if o.session_id != "seed")}
+            "exceptions_caught": sum(len(o.issues) for o in store.orders.values() if o.session_id != "seed"),
+            "latency_p50_ms": pct(0.5), "latency_p90_ms": pct(0.9), "turns_measured": len(lat),
+            "languages": sorted({e["args_summary"] for e in store.events if e["name"] == "language"}),
+            "cost_per_order_inr": None}  # Phase 8: from token usage
 
 
 class EventIn(BaseModel):
@@ -226,3 +244,14 @@ async def add_event(body: EventIn) -> dict:
 @app.get("/events")
 async def list_events(session_id: str = "", limit: int = 100) -> list[dict]:
     return [e for e in store.events if not session_id or e.get("session_id") == session_id][-limit:]
+
+
+@app.get("/sessions")
+async def sessions(limit: int = 20) -> list[dict]:
+    """Latest voice sessions seen in the event log, newest first (ops dashboard picker)."""
+    last: dict[str, dict] = {}
+    for e in store.events:
+        if sid := e.get("session_id"):
+            last[sid] = {"session_id": sid, "last_ts": e["ts"], "order_id": e.get("order_id") or
+                         last.get(sid, {}).get("order_id")}
+    return sorted(last.values(), key=lambda s: s["last_ts"], reverse=True)[:limit]

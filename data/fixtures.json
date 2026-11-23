@@ -271,7 +271,8 @@
    "aliases": [
     "dark fantasy",
     "dark fantacy",
-    "डार्क फैंटसी"
+    "डार्क फैंटसी",
+    "டார்க் ஃபேண்டஸி"
    ],
    "substitute_skus": []
   },
@@ -288,7 +289,8 @@
    "aliases": [
     "dark fantasy",
     "dark fantacy",
-    "डार्क फैंटसी"
+    "डार्क फैंटसी",
+    "டார்க் ஃபேண்டஸி"
    ],
    "substitute_skus": []
   },
@@ -305,7 +307,8 @@
    "aliases": [
     "hide and seek",
     "hide n seek",
-    "हाइड एंड सीक"
+    "हाइड एंड सीक",
+    "ஹைட் அண்ட் சீக்"
    ],
    "substitute_skus": [
     "PARLEG-800G",
@@ -325,7 +328,8 @@
    "aliases": [
     "hide and seek",
     "hide n seek",
-    "हाइड एंड सीक"
+    "हाइड एंड सीक",
+    "ஹைட் அண்ட் சீக்"
    ],
    "substitute_skus": [
     "PARLEG-800G",
@@ -345,7 +349,8 @@
    "aliases": [
     "krackjack",
     "crack jack",
-    "क्रैकजैक"
+    "क्रैकजैक",
+    "கிராக்ஜாக்"
    ],
    "substitute_skus": [
     "GOODDAY-60G",
@@ -365,7 +370,8 @@
    "aliases": [
     "krackjack",
     "crack jack",
-    "क्रैकजैक"
+    "क्रैकजैक",
+    "கிராக்ஜாக்"
    ],
    "substitute_skus": [
     "GOODDAY-200G",
@@ -497,7 +503,8 @@
    "aliases": [
     "top ramen",
     "top raman",
-    "टॉप रेमन"
+    "टॉप रेमन",
+    "டாப் ரேமன்"
    ],
    "substitute_skus": [
     "MAGGI-70G",
@@ -517,7 +524,8 @@
    "aliases": [
     "top ramen",
     "top raman",
-    "टॉप रेमन"
+    "टॉप रेमन",
+    "டாப் ரேமன்"
    ],
    "substitute_skus": [
     "MAGGI-280G",
@@ -537,7 +545,8 @@
    "aliases": [
     "chings",
     "ching hakka",
-    "चिंग्स"
+    "चिंग्स",
+    "சிங்ஸ்"
    ],
    "substitute_skus": []
   },
@@ -763,7 +772,8 @@
    "aliases": [
     "wheel",
     "weel",
-    "व्हील"
+    "व्हील",
+    "வீல்"
    ],
    "substitute_skus": []
   },
@@ -780,7 +790,8 @@
    "aliases": [
     "wheel",
     "weel",
-    "व्हील"
+    "व्हील",
+    "வீல்"
    ],
    "substitute_skus": [
     "VIM-300G"
@@ -799,7 +810,8 @@
    "aliases": [
     "wheel",
     "weel",
-    "व्हील"
+    "व्हील",
+    "வீல்"
    ],
    "substitute_skus": [
     "VIM-500G"
@@ -1086,7 +1098,8 @@
    "aliases": [
     "cinthol",
     "sinthol",
-    "सिंथॉल"
+    "सिंथॉल",
+    "சிந்தால்"
    ],
    "substitute_skus": [
     "LUX-100G",
@@ -1211,7 +1224,8 @@
    "aliases": [
     "pepsodent",
     "pepsodant",
-    "पेप्सोडेंट"
+    "पेप्सोडेंट",
+    "பெப்சோடென்ட்"
    ],
    "substitute_skus": [
     "CLOSEUP-150G",
@@ -1231,7 +1245,8 @@
    "aliases": [
     "pepsodent",
     "pepsodant",
-    "पेप्सोडेंट"
+    "पेप्सोडेंट",
+    "பெப்சோடென்ட்"
    ],
    "substitute_skus": [
     "CLOSEUP-150G"
@@ -1250,7 +1265,8 @@
    "aliases": [
     "dabur red",
     "dabar red",
-    "डाबर रेड"
+    "डाबर रेड",
+    "டாபர் ரெட்"
    ],
    "substitute_skus": [
     "COLGATE-100G",
@@ -1270,7 +1286,8 @@
    "aliases": [
     "dabur red",
     "dabar red",
-    "डाबर रेड"
+    "डाबर रेड",
+    "டாபர் ரெட்"
    ],
    "substitute_skus": [
     "COLGATE-200G",
@@ -1417,7 +1434,9 @@
    "aliases": [
     "taj mahal",
     "taj",
-    "ताज महल"
+    "ताज महल",
+    "தாஜ் மஹால்",
+    "taj mahal tea thool"
    ],
    "substitute_skus": []
   },
@@ -1434,7 +1453,9 @@
    "aliases": [
     "taj mahal",
     "taj",
-    "ताज महल"
+    "ताज महल",
+    "தாஜ் மஹால்",
+    "taj mahal tea thool"
    ],
    "substitute_skus": []
   },
@@ -1451,7 +1472,8 @@
    "aliases": [
     "wagh bakri",
     "bagh bakri",
-    "वाघ बकरी"
+    "वाघ बकरी",
+    "வாக் பக்ரி"
    ],
    "substitute_skus": [
     "REDLABEL-250G",
@@ -1471,7 +1493,8 @@
    "aliases": [
     "wagh bakri",
     "bagh bakri",
-    "वाघ बकरी"
+    "वाघ बकरी",
+    "வாக் பக்ரி"
    ],
    "substitute_skus": [
     "REDLABEL-500G",
@@ -1782,7 +1805,8 @@
    "aliases": [
     "limca",
     "limka",
-    "लिम्का"
+    "लिम्का",
+    "லிம்கா"
    ],
    "substitute_skus": [
     "THUMSUP-250ML",
@@ -1802,7 +1826,8 @@
    "aliases": [
     "limca",
     "limka",
-    "लिम्का"
+    "लिम्का",
+    "லிம்கா"
    ],
    "substitute_skus": [
     "THUMSUP-750ML",
@@ -1822,7 +1847,8 @@
    "aliases": [
     "sensodyne",
     "sensodine",
-    "सेंसोडाइन"
+    "सेंसोडाइन",
+    "சென்சோடைன்"
    ],
    "substitute_skus": []
   },
@@ -1839,7 +1865,8 @@
    "aliases": [
     "sensodyne",
     "sensodine",
-    "सेंसोडाइन"
+    "सेंसोडाइन",
+    "சென்சோடைன்"
    ],
    "substitute_skus": []
   },
@@ -1856,7 +1883,8 @@
    "aliases": [
     "uncle chipps",
     "uncle chips",
-    "अंकल चिप्स"
+    "अंकल चिप्स",
+    "அங்கிள் சிப்ஸ்"
    ],
    "substitute_skus": [
     "LAYS-26G",
@@ -1876,7 +1904,8 @@
    "aliases": [
     "uncle chipps",
     "uncle chips",
-    "अंकल चिप्स"
+    "अंकल चिप्स",
+    "அங்கிள் சிப்ஸ்"
    ],
    "substitute_skus": [
     "LAYS-26G",
@@ -2043,7 +2072,8 @@
    "aliases": [
     "haldiram",
     "bhujia",
-    "हल्दीराम"
+    "हल्दीराम",
+    "ஹல்திராம்"
    ],
    "substitute_skus": []
   },
@@ -2060,7 +2090,8 @@
    "aliases": [
     "haldiram",
     "bhujia",
-    "हल्दीराम"
+    "हल्दीराम",
+    "ஹல்திராம்"
    ],
    "substitute_skus": []
   },
@@ -2119,7 +2150,9 @@
    "aliases": [
     "saffola",
     "safola",
-    "सफोला"
+    "सफोला",
+    "சஃபோலா",
+    "saffola ennai"
    ],
    "substitute_skus": [
     "SUNDROP-1L",
@@ -2139,7 +2172,9 @@
    "aliases": [
     "saffola",
     "safola",
-    "सफोला"
+    "सफोला",
+    "சஃபோலா",
+    "saffola ennai"
    ],
    "substitute_skus": [
     "SUNDROP-5L",
@@ -2160,7 +2195,9 @@
     "dhara",
     "dhaara",
     "sarson tel",
-    "धारा"
+    "धारा",
+    "தாரா",
+    "kadugu ennai"
    ],
    "substitute_skus": [
     "SUNDROP-1L",
@@ -2181,7 +2218,9 @@
     "dhara",
     "dhaara",
     "sarson tel",
-    "धारा"
+    "धारा",
+    "தாரா",
+    "kadugu ennai"
    ],
    "substitute_skus": [
     "SUNDROP-5L",
@@ -2201,7 +2240,9 @@
    "aliases": [
     "sundrop",
     "sun drop",
-    "सनड्रॉप"
+    "सनड्रॉप",
+    "சன்ட்ராப்",
+    "sundrop ennai"
    ],
    "substitute_skus": [
     "DHARA-1L",
@@ -2221,7 +2262,9 @@
    "aliases": [
     "sundrop",
     "sun drop",
-    "सनड्रॉप"
+    "सनड्रॉप",
+    "சன்ட்ராப்",
+    "sundrop ennai"
    ],
    "substitute_skus": [
     "DHARA-5L",
@@ -2242,7 +2285,9 @@
     "catch haldi",
     "catch turmeric",
     "haldi",
-    "कैच हल्दी"
+    "कैच हल्दी",
+    "கேட்ச் மஞ்சள்",
+    "manjal thool"
    ],
    "substitute_skus": [
     "EVERESTCHILLI-100G"
@@ -2262,7 +2307,9 @@
     "catch haldi",
     "catch turmeric",
     "haldi",
-    "कैच हल्दी"
+    "कैच हल्दी",
+    "கேட்ச் மஞ்சள்",
+    "manjal thool"
    ],
    "substitute_skus": []
   },
@@ -2279,7 +2326,8 @@
    "aliases": [
     "kitchen king",
     "everest kitchen king",
-    "किचन किंग"
+    "किचन किंग",
+    "கிச்சன் கிங்"
    ],
    "substitute_skus": [
     "MDHGARAM-50G"
@@ -2298,7 +2346,8 @@
    "aliases": [
     "kitchen king",
     "everest kitchen king",
-    "किचन किंग"
+    "किचन किंग",
+    "கிச்சன் கிங்"
    ],
    "substitute_skus": [
     "MDHGARAM-100G"
@@ -2318,7 +2367,8 @@
     "mdh garam masala",
     "mdh",
     "garam masala",
-    "एमडीएच"
+    "एमडीएच",
+    "எம்டிஎச்"
    ],
    "substitute_skus": [
     "KITCHENKING-50G",
@@ -2339,7 +2389,8 @@
     "mdh garam masala",
     "mdh",
     "garam masala",
-    "एमडीएच"
+    "एमडीएच",
+    "எம்டிஎச்"
    ],
    "substitute_skus": [
     "KITCHENKING-100G",

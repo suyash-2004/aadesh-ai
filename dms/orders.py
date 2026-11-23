@@ -13,11 +13,16 @@ from .repo import Store, new_id
 
 UNITS = {"carton": "carton", "cartons": "carton", "peti": "carton", "case": "carton",
          "box": "box", "boxes": "box", "dabba": "box",
-         "piece": "piece", "pieces": "piece", "packet": "piece", "pouch": "piece", "unit": "piece"}
+         "piece": "piece", "pieces": "piece", "packet": "piece", "pouch": "piece", "unit": "piece",
+         # Tamil (script + spoken). ponytail: latin "petti" left out, ASR writes Hindi "peti" (carton) that way too
+         "பெட்டி": "box", "அட்டைப்பெட்டி": "carton", "கேஸ்": "carton", "பாக்கெட்": "piece", "pakket": "piece",
+         "paakkettu": "piece"}
 
 YES = ["haan", "han", "haanji", "haan ji", "ha", "yes", "theek hai", "thik hai", "sahi hai", "kar do", "karo",
-       "confirm", "done", "ok", "okay", "aama", "aamaa", "sari", "seri", "pakka", "bilkul"]
-NO = ["nahi", "nahin", "na", "no", "ruko", "wait", "mat", "illa", "venda", "cancel mat"]
+       "confirm", "done", "ok", "okay", "aama", "aamaa", "sari", "seri", "pakka", "bilkul",
+       "aamam", "aamanga", "aamaanga", "podunga", "pottudunga", "ஆமா", "ஆமாம்", "சரி", "போடுங்க"]
+NO = ["nahi", "nahin", "na", "no", "ruko", "wait", "mat", "illa", "venda", "cancel mat",
+      "illai", "vendam", "vendaam", "irunga", "nillunga", "இல்ல", "இல்லை", "வேண்டாம்", "இருங்க"]
 
 
 class IllegalTransition(Exception):
@@ -50,14 +55,24 @@ def free_stock(s: Store, sku: str) -> int:
     return max(st.available - st.reserved, 0)
 
 
-def qty_text(s: Store, sku: str, boxes: int) -> str:
+def qty_text(s: Store, sku: str, boxes: int, qty: float | None = None, unit: str | None = None) -> str:
+    """Show the quantity in the unit the rep used, plus the biggest whole bigger unit in brackets:
+    "4 box (1 carton)", "24 piece (2 box)". Lines with no spoken unit (seed history, usual items)
+    fall back to cartons-if-whole, else boxes."""
     bpc = s.products[sku].boxes_per_carton
+    if unit and qty is not None:
+        text = f"{qty:g} {unit}"
+        if unit != "carton" and bpc > 1 and boxes % bpc == 0:
+            return f"{text} ({boxes // bpc} carton)"
+        if unit == "piece":  # whole boxes are guaranteed by set_line
+            return f"{text} ({boxes} box)"
+        return text
     return f"{boxes // bpc} carton" if bpc > 1 and boxes % bpc == 0 else f"{boxes} box"
 
 
 def _line_view(s: Store, line: OrderLine) -> dict:
     p = s.products[line.sku]
-    return {"sku": line.sku, "name": f"{p.name} {p.pack_size}", "qty": qty_text(s, line.sku, line.boxes),
+    return {"sku": line.sku, "name": f"{p.name} {p.pack_size}", "qty": qty_text(s, line.sku, line.boxes, line.qty, line.unit),
             "boxes": line.boxes, "free_boxes": line.free_boxes, "line_total": line.line_total, "offer": line.offer}
 
 
@@ -132,9 +147,9 @@ def set_line(s: Store, order: Order, sku: str, quantity: float, unit: str) -> di
     boxes = round(boxes)
     line = next((x for x in order.lines if x.sku == sku), None)
     if line:
-        line.boxes = boxes
+        line.boxes, line.qty, line.unit = boxes, quantity, u
     else:
-        line = OrderLine(sku=sku, boxes=boxes, unit_price=p.ptr, line_total=0)
+        line = OrderLine(sku=sku, boxes=boxes, qty=quantity, unit=u, unit_price=p.ptr, line_total=0)
         order.lines.append(line)
     price(s, order)
     issues = _line_issues(s, order, line)
@@ -171,7 +186,8 @@ def evaluate(s: Store, order: Order) -> dict:
     return {"ok": True, "order_id": order.order_id, "status": order.status.value,
             "shop": s.retailers[order.retailer_id].name, "lines": [_line_view(s, x) for x in order.lines],
             "subtotal": order.subtotal, "discount": order.discount, "total": order.total,
-            "delivery_date": order.delivery_date or delivery_date(), "issues": [i.model_dump() for i in issues]}
+            "delivery_date": order.delivery_date or delivery_date(), "issues": [i.model_dump() for i in issues],
+            "cancel_until": order.cancel_until.isoformat() if order.cancel_until else None}
 
 
 def confirm(s: Store, order: Order, rep_said: str) -> dict:
@@ -287,4 +303,5 @@ def approval_view(s: Store, a: Approval) -> dict:
     return {**a.model_dump(mode="json"), "order_status": order.status.value, "delivery_date": order.delivery_date,
             "decided_by_name": s.managers.get(a.decided_by or "", {}).get("name", a.decided_by),
             "shop": r.name, "rep": s.reps[order.rep_id]["name"], "order_total": order.total,
+            "lines": [{"name": v["name"], "qty": v["qty"]} for v in (_line_view(s, x) for x in order.lines)],
             "outstanding": r.outstanding, "credit_limit": r.credit_limit, "oldest_overdue_days": r.oldest_overdue_days}

@@ -100,11 +100,19 @@ def _summary(data) -> str:
     return ", ".join(list(data)[:4])
 
 
+ASK_REASONS = ("NOT_WHOLE_BOXES", "UNKNOWN_UNIT")
+
+
 async def _run(ctx: ToolContext, name: str, args: dict, method: str, path: str, **kw):
     data, ms = await _call(method, path, **kw)
     ok = not (isinstance(data, dict) and data.get("ok") is False)
     summary = _summary(data)
-    await _push(ctx, {"type": "tool", "name": name, "status": "ok" if ok else "error", "ms": ms, "summary": summary})
+    status = "ok" if ok else "error"
+    if not ok and str(data.get("reason", "")).startswith(ASK_REASONS):  # a question for the rep, not a failure
+        status = "ask"
+        if data["reason"] == "NOT_WHOLE_BOXES":
+            summary = f"{args.get('qty')} {args.get('unit')} = {data['boxes']} box, asking rep carton/box/piece"
+    await _push(ctx, {"type": "tool", "name": name, "status": status, "ms": ms, "summary": summary})
     event = {"kind": "tool_call", "name": name, "session_id": ctx.session.id, "order_id": ctx.state.get("order_id"),
              "args_summary": str(args)[:200], "result_summary": summary, "latency_ms": ms}
     _spawn(DMS.post("/events", json=event))  # fire-and-forget; don't slow the turn
@@ -126,7 +134,10 @@ def _no_order() -> dict:
 async def find_retailer(query: str, tool_context: ToolContext) -> dict:
     """Find a shop from spoken words: shop name, owner name or area. Returns up to 3 matches.
     If ambiguous=true, ask which one, naming the area."""
-    return await _run(tool_context, "find_retailer", {"q": query}, "GET", "/retailers/search", params={"q": query})
+    data = await _run(tool_context, "find_retailer", {"q": query}, "GET", "/retailers/search", params={"q": query})
+    if isinstance(data, dict) and data.get("matches") and not data.get("ambiguous"):
+        data["matches"] = data["matches"][:1]  # clear winner: don't show runners-up, the model asks about them
+    return data
 
 
 async def start_order(retailer_id: str, tool_context: ToolContext) -> dict:

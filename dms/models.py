@@ -63,7 +63,9 @@ class Stock(BaseModel):
 
 class OrderLine(BaseModel):
     sku: str
-    boxes: int
+    boxes: int  # canonical: stock, pricing and schemes all use boxes
+    qty: float | None = None  # as the rep said it, for every display ("4 box" stays "4 box")
+    unit: str | None = None  # carton | box | piece
     unit_price: int
     scheme_benefit: int = 0  # rupees off from percent schemes
     free_boxes: int = 0  # from free-goods schemes

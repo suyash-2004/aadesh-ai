@@ -69,6 +69,11 @@ uv run uvicorn voice.main:app --port 8080
 # No --reload: on Windows it hangs on open WebSockets and keeps serving OLD code. Restart by hand.
 # A DMS restart drops in-memory orders (Firestore keeps the copies).
 uv run python scripts/text_order.py "<shop>" "<item>" "bas" "haan sahi hai" ["@approve note"]  # typed e2e order
+uv run python scripts/number_check.py     # 22 spoken Hindi/Tamil numbers -> DMS boxes (typed)
+uv run python eval/noise_check.py [--snr 10|--clean|--tamil] [--ptt]   # 10 spoken orders in noise, line accuracy
+uv run python scripts/voice_samples.py    # eval/voices/<voice>.wav to pick VOICE_NAME
+# voice server knobs: VOICE_NAME (Kore, default when ?voice= is absent), VAD_START (LOW|HIGH), VAD_SILENCE_MS (600)
+# rep app Settings tab: agent voice (samples in web/public/voices), noisy shop mode (hold-to-talk), noise suppression
 uv run pytest -q
 gcloud emulators firestore start          # local Firestore for tests
 ```
@@ -92,8 +97,15 @@ Today is ~21 Nov; the original plan started 17 Nov, so the schedule is compresse
 - [x] Phase 5 — Exceptions, approvals, confirmation guard, undo, 10 scenarios
       (10/10 typed through the real stack, scripts/exception_scenarios.sh; approval announced ~1.7 s after
       the manager decides. Not yet re-run by voice. Undo countdown UI is Phase 6.)
-- [ ] Phase 6 — Frontends: rep app, manager console, ops dashboard, /demo layout
-- [ ] Phase 7 — Tamil-English, Hindi numbers/units, noise hardening
+- [x] Phase 6 — Frontends: rep app, manager console, ops dashboard, /demo layout
+      (23 Nov: full UI redesign, design tokens in web/src/index.css, shared kit in web/src/ui.tsx; rep app has
+      Today / Orders / Inbox / Settings tabs. /demo 1080p and one-handed phone checks skipped by user)
+- [x] Phase 7 — Tamil-English, Hindi numbers/units, noise hardening
+      (22 Nov: Tamil aliases/units/yes-no; 22/22 number cases; Tamil-English audio order placed clean + 10 dB;
+      10-order check 19/19 lines at 10 dB and 5 dB with synthetic babble; VAD start LOW, silence 600 ms;
+      "noisy shop" hold-to-talk switch (?ptt=1) fixed missed short replies in noise.
+      23 Nov, user decision: real noise recording, echo, NS on/off and 3-person test SKIPPED; voice is picked
+      per rep in the rep app's Settings tab (default Kore, `?voice=` on the WebSocket). Log: eval/real_user_log.md)
 - [ ] Phase 8 — Eval harness + metrics → **Gate 3: every metric measured**
 - [ ] Phase 9 — Deploy (Cloud Run, Firebase Hosting) + Ops agent in Gemini Enterprise
 - [ ] Phase 10 — Demo video, submission, LinkedIn → **Gate 4: submitted by 5 Dec**
