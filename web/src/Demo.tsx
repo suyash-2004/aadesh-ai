@@ -14,7 +14,7 @@ export default function Demo() {
             <p className="text-xs text-white/60">Voice orders for field sales · Gemini Live</p>
           </div>
         </div>
-        <iframe src="/rep?rep=rep2" title="Rep app" allow="microphone; autoplay"
+        <iframe src={`/rep?rep=${new URLSearchParams(location.search).get("rep") ?? "rep2"}`} title="Rep app" allow="microphone; autoplay"
           className="h-[860px] w-[400px] rounded-[2.75rem] border-[12px] border-black bg-white shadow-[0_30px_80px_rgb(0_0_0/0.5)] ring-1 ring-white/10" />
       </div>
       <div className="grid min-h-0 grid-rows-[1fr_1fr] gap-5">

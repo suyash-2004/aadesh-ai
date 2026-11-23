@@ -12,6 +12,10 @@ type Order = { order_id: string; retailer_id: string; rep_id: string; status: st
   created_at: string; placed_at: string | null; delivery_date: string | null; lines: { sku: string; boxes: number }[] };
 type Tab = "today" | "orders" | "inbox" | "settings";
 
+// the agent speaks units in full ("70 gram"); captions show the pack the way it is printed ("70g")
+const UNITS: [RegExp, string][] = [[/kilo ?grams?|kilos?/gi, "kg"], [/milli ?lit(?:re|er)s?/gi, "ml"], [/grams?/gi, "g"], [/lit(?:re|er)s?/gi, "L"]];
+export const units = (t: string) => UNITS.reduce((s, [w, u]) => s.replace(new RegExp(String.raw`(\d)\s*(?:${w.source})\b`, "gi"), `$1${u}`), t);
+
 const repId = () => new URLSearchParams(location.search).get("rep") ?? "rep2";
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: "today", label: "Today", icon: "store" },
@@ -315,7 +319,7 @@ function SessionScreen({ v, onClose, onAgain }: { v: V; onClose: () => void; onA
               {v.captions.map((c, i) => (
                 <p key={i} className={`max-w-[85%] animate-rise rounded-2xl px-4 py-2.5 text-[15px] leading-snug ${c.role === "user"
                   ? "self-end rounded-br-md bg-brand text-white" : "self-start rounded-bl-md border border-line bg-white"} ${c.final ? "" : "opacity-60"}`}>
-                  {c.text}
+                  {units(c.text)}
                 </p>
               ))}
               <div ref={end} />

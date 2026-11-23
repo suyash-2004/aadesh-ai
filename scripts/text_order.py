@@ -11,7 +11,7 @@ import websockets
 
 sys.stdout.reconfigure(encoding="utf-8")
 VOICE, DMS = "ws://localhost:8080", "http://localhost:8081"
-REP = "rep2"  # Delhi rep (manager mgr1/Anil); the voice server uses it as rep_id
+REP = __import__("os").environ.get("REP", "rep2")  # Delhi rep (manager mgr1/Anil); the voice server uses it as rep_id
 
 
 async def listen(ws, t0: float) -> None:
