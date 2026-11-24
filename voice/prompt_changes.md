@@ -14,3 +14,5 @@
 | 24 Nov | Prompt rewritten with no quoted example replies (user rule: model copies them); added English-only rule, usual-items step, read every line | Rehearsal: "Sari" to Hinglish rep, Hinglish to English rep, read-back gave only the total |
 | 24 Nov | Language picked fresh each turn with cue-word lists (no quoted replies); discount must call request_approval before speaking | Rehearsal: agent stayed English after Hinglish/Tamil turns; claimed discount approval without calling the tool |
 | 24 Nov | Speak pack units as words (gram, kilo, litre), captions convert back to g/kg/L | User: agent said "70 g" aloud |
+| 24 Nov | Shop/brand names count as English; judge language by words not accent; no Hindi word means English | Live voice: English rep opened with "Sharma General Store" and got Hinglish replies all session |
+| 24 Nov | Tamil-English replies: every sentence Tamil, even after earlier English replies | Test: after an English opener, Tamil rep got mostly-English replies |
