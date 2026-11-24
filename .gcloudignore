@@ -1,0 +1,13 @@
+.env
+.env.*
+.venv
+**/__pycache__
+**/node_modules
+web/dist
+eval
+scripts
+docs
+.git
+*.wav
+*.mp4
+!data/fixtures.json

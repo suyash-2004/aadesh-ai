@@ -14,7 +14,7 @@ type Tab = "today" | "orders" | "inbox" | "settings";
 
 // the agent speaks units in full ("70 gram"); captions show the pack the way it is printed ("70g")
 const UNITS: [RegExp, string][] = [[/kilo ?grams?|kilos?/gi, "kg"], [/milli ?lit(?:re|er)s?/gi, "ml"], [/grams?/gi, "g"], [/lit(?:re|er)s?/gi, "L"]];
-export const units = (t: string) => UNITS.reduce((s, [w, u]) => s.replace(new RegExp(String.raw`(\d)\s*(?:${w.source})\b`, "gi"), `$1${u}`), t);
+const units =(t: string) => UNITS.reduce((s, [w, u]) => s.replace(new RegExp(String.raw`(\d)\s*(?:${w.source})\b`, "gi"), `$1${u}`), t);
 
 const repId = () => new URLSearchParams(location.search).get("rep") ?? "rep2";
 const TABS: { id: Tab; label: string; icon: IconName }[] = [

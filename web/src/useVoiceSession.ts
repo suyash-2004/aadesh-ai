@@ -82,7 +82,7 @@ export function useVoiceSession(repId: string, settings: Settings) {
         addCaption({ role: m.role, text: m.text, final: m.final });
         if (m.lang) setLang(LANG[m.lang] ?? m.lang);
       } else if (m.type === "interrupted") { s.player?.port.postMessage("clear"); agent(false); }
-      else if (m.type === "turn_complete") setTimeout(() => agent(false), 600); // let the buffered audio finish
+      else if (m.type === "turn_complete") { s.player?.port.postMessage("flush"); setTimeout(() => agent(false), 600); } // let the buffered audio finish
       else if (m.type === "order") setOrder(m.order);
       else if (m.type === "tool") setToolLog((l) => [...l.slice(-19), m]);
       else if (m.type === "approval") setApproval((a) => ({ ...a, ...m }));

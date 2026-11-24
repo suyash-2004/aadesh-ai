@@ -75,6 +75,10 @@ uv run python scripts/voice_samples.py    # eval/voices/<voice>.wav to pick VOIC
 # voice server knobs: VOICE_NAME (Kore, default when ?voice= is absent), VAD_START (LOW|HIGH), VAD_SILENCE_MS (600)
 # rep app Settings tab: agent voice (samples in web/public/voices), noisy shop mode (hold-to-talk), noise suppression
 uv run pytest -q
+# deploy (one Cloud Run service, see Dockerfile): build, push, deploy
+docker build -t asia-south1-docker.pkg.dev/aadesh-ai-515413/aadesh/app:vN . && docker push asia-south1-docker.pkg.dev/aadesh-ai-515413/aadesh/app:vN
+gcloud run deploy aadesh --image asia-south1-docker.pkg.dev/aadesh-ai-515413/aadesh/app:vN --region asia-south1   # keeps env/SA/scaling
+gcloud run services update aadesh --region asia-south1 --min-instances 0   # after recording, to save credits
 gcloud emulators firestore start          # local Firestore for tests
 ```
 Env vars: copy `.env.example` to `.env`.
@@ -108,6 +112,9 @@ Today is ~21 Nov; the original plan started 17 Nov, so the schedule is compresse
       per rep in the rep app's Settings tab (default Kore, `?voice=` on the WebSocket). Log: eval/real_user_log.md)
 - [ ] Phase 8 — Eval harness + metrics → **Gate 3: every metric measured**
 - [ ] Phase 9 — Deploy (Cloud Run, Firebase Hosting) + Ops agent in Gemini Enterprise
+      (24 Nov, user decision: ONE Cloud Run service `aadesh` in asia-south1 runs DMS (internal :8081) + voice +
+      built web app (no Firebase Hosting; WebSockets can't go through it). min=max=1 instance (in-memory state).
+      Live: https://aadesh-593498383665.asia-south1.run.app. Left: Ops agent, Agent Engine, Gemini Enterprise)
 - [ ] Phase 10 — Demo video, submission, LinkedIn → **Gate 4: submitted by 5 Dec**
 
 Cut list if behind (drop top first): bonus features → dashboard charts → undo → Tamil →

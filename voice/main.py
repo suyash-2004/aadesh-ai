@@ -5,7 +5,8 @@ load_dotenv()
 
 import asyncio, os, json, logging
 from fastapi import FastAPI, HTTPException, Request, WebSocket
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from pathlib import Path
 from google.adk.runners import Runner
 from google.adk.sessions import InMemorySessionService
 from google.adk.agents.live_request_queue import LiveRequestQueue
@@ -163,3 +164,12 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str, ptt: int = 0, v
         for t in tasks:
             t.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
+
+
+# Cloud Run: one service serves the built web app too (same origin, so /ws and /api need no CORS).
+WEB = (Path(__file__).parent.parent / "web" / "dist").resolve()
+if WEB.is_dir():
+    @app.get("/{path:path}")
+    async def web(path: str):
+        f = WEB / path
+        return FileResponse(f if path and f.is_file() and WEB in f.resolve().parents else WEB / "index.html")
