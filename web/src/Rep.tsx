@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { rupees, usePoll } from "./api";
 import { DecisionSheet, DecisionToast, InboxTab, useDecisions, type Decision } from "./RepInbox";
 import { useSettings, VOICES, type Settings } from "./settings";
+import { DaySummary } from "./Summary";
 import { Card, Empty, Icon, LatencyBadge, Logo, Pill, STATUS_LABEL, STATUS_TONE, Switch, time, type IconName } from "./ui";
 import { useVoiceSession, type OrderCard } from "./useVoiceSession";
 
@@ -118,6 +119,8 @@ function TodayTab({ beat, orders, onStart }: { beat: Beat | null; orders: Order[
         <Stat label="Orders placed" value={String(placed.length)} />
         <Stat label="Value" value={rupees(placed.reduce((a, o) => a + o.total, 0))} />
       </div>
+
+      <DaySummary query={`rep_id=${repId()}`} audience="rep" />
 
       <div className="flex items-baseline justify-between px-1 pt-1">
         <h2 className="text-base font-bold">Today's beat</h2>

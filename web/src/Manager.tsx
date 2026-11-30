@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { post, rupees, usePoll } from "./api";
 import { ConsoleHeader } from "./Shell";
+import { DaySummary } from "./Summary";
 import { Card, Empty, Icon, Pill, STATUS_LABEL, STATUS_TONE, time, type IconName } from "./ui";
 
 type Approval = {
@@ -79,6 +80,7 @@ export default function Manager({ compact = false }: { compact?: boolean }) {
             <Kpi label="Rejected" value={decided.filter((a) => a.status === "REJECTED").length} tone="text-bad" />
           </div>
         )}
+        {!compact && <DaySummary query="manager_id=mgr1" audience="manager" />}
         {list.length === 0 && (
           <Card as="div"><Empty icon={tab === "pending" ? "shield" : "clock"} title={tab === "pending" ? "All clear" : "No decisions yet"}
             hint={tab === "pending" ? "New requests from reps appear here with a sound." : "Approved and rejected requests show up here."} /></Card>

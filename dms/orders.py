@@ -305,3 +305,40 @@ def approval_view(s: Store, a: Approval) -> dict:
             "shop": r.name, "rep": s.reps[order.rep_id]["name"], "order_total": order.total,
             "lines": [{"name": v["name"], "qty": v["qty"]} for v in (_line_view(s, x) for x in order.lines)],
             "outstanding": r.outstanding, "credit_limit": r.credit_limit, "oldest_overdue_days": r.oldest_overdue_days}
+
+
+# ---------- end-of-day report (PRD FR-34; Gemini only rewords these facts, voice/summary.py) ----------
+
+IST = timedelta(hours=5, minutes=30)
+
+
+def day_report(s: Store, rep_ids: list[str], day: date | None = None, said_limit: int = 60) -> dict:
+    """Today's facts for the given reps, all computed here: orders, totals, approvals and what the rep said."""
+    ist = lambda d: (d + IST).date()  # ponytail: reps' day is India time; one zone for all users
+    day = day or ist(datetime.now(UTC))
+    orders = [o for o in s.orders.values() if o.rep_id in rep_ids and o.session_id != "seed" and o.lines
+              and ist(o.created_at) == day and o.status in (S.PLACED, S.CANCELLED, S.PENDING_APPROVAL)]
+    approvals = [s.approvals[a] for o in orders for a in o.approval_ids if a in s.approvals]
+    placed = [o for o in orders if o.status == S.PLACED]
+    said = [e for e in s.events if e["name"] == "rep_said" and e.get("rep_id") in rep_ids
+            and ist(datetime.fromisoformat(e["ts"])) == day and e.get("args_summary")][-said_limit:]
+    return {
+        "date": day.isoformat(),
+        "reps": [{"rep_id": r, "name": s.reps[r]["name"], "language": s.reps[r]["languages"][0]} for r in rep_ids],
+        "totals": {"orders_placed": len(placed), "value_placed": sum(o.total for o in placed),
+                   "cancelled": sum(o.status == S.CANCELLED for o in orders),
+                   "awaiting_approval": sum(o.status == S.PENDING_APPROVAL for o in orders),
+                   "approved": sum(a.status == "APPROVED" for a in approvals),
+                   "rejected": sum(a.status == "REJECTED" for a in approvals),
+                   "exceptions_caught": sum(len(o.issues) for o in orders)},
+        "orders": [{"order_id": o.order_id, "rep": s.reps[o.rep_id]["name"], "shop": s.retailers[o.retailer_id].name,
+                    "owner": s.retailers[o.retailer_id].owner_name, "status": o.status.value, "total": o.total,
+                    "delivery_date": o.delivery_date and date.fromisoformat(o.delivery_date).strftime("%a %d %b"),
+                    "lines": [{"name": v["name"], "qty": v["qty"], "free_boxes": v["free_boxes"]}
+                              for v in (_line_view(s, x) for x in o.lines)],
+                    "offers": sorted({x.offer for x in o.lines if x.offer}),
+                    "issues": sorted({i.code for i in o.issues}),
+                    "approvals": [{"type": a.type, "status": a.status, "note": a.note}
+                                  for a in approvals if a.order_id == o.order_id]} for o in orders],
+        "rep_said": [{"i": i, "rep": s.reps[e["rep_id"]]["name"], "text": e["args_summary"]} for i, e in enumerate(said)],
+    }

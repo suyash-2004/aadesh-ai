@@ -231,6 +231,7 @@ class EventIn(BaseModel):
     name: str
     session_id: str | None = None
     order_id: str | None = None
+    rep_id: str | None = None
     args_summary: str | None = None
     result_summary: str | None = None
     latency_ms: int | None = None
@@ -244,6 +245,15 @@ async def add_event(body: EventIn) -> dict:
 @app.get("/events")
 async def list_events(session_id: str = "", limit: int = 100) -> list[dict]:
     return [e for e in store.events if not session_id or e.get("session_id") == session_id][-limit:]
+
+
+@app.get("/reports/day")
+async def report_day(rep_id: str = "", manager_id: str = "") -> dict:
+    """End-of-day facts for one rep, or every rep under a manager (voice/summary.py turns them into text)."""
+    reps = [rep_id] if rep_id else [r for r, v in store.reps.items() if manager_id and v["manager_id"] == manager_id]
+    if not reps or any(r not in store.reps for r in reps):
+        raise HTTPException(404, "pass a known rep_id or manager_id")
+    return svc.day_report(store, reps)
 
 
 @app.get("/sessions")

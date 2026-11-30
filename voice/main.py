@@ -12,7 +12,7 @@ from google.adk.sessions import InMemorySessionService
 from google.adk.agents.live_request_queue import LiveRequestQueue
 from google.adk.agents.run_config import RunConfig, StreamingMode
 from google.genai import types
-from . import tools
+from . import summary, tools
 from .agent import root_agent
 
 log = logging.getLogger("voice")
@@ -60,7 +60,20 @@ async def health() -> dict:
 
 
 # Screens read the DMS through here so the browser never talks to the DMS directly (it is private in Phase 9).
-READABLE = ("approvals", "events", "sessions", "metrics/summary", "orders", "beats/")
+READABLE = ("approvals", "events", "sessions", "metrics/summary", "orders", "beats/", "reports/")
+
+
+@app.get("/api/summary")
+async def api_summary(rep_id: str = "", manager_id: str = ""):
+    """Bonus: the day's facts from the DMS, worded by Gemini for rep + shop owner, or for the manager."""
+    r = await tools.DMS.get("/reports/day", params={"rep_id": rep_id, "manager_id": manager_id})
+    if r.status_code != 200:
+        return JSONResponse(r.json(), status_code=r.status_code)
+    try:
+        return await summary.summarise(r.json(), ["rep", "shop"] if rep_id else ["manager"])
+    except Exception as e:  # noqa: BLE001  screen shows the reason; facts stay readable via /api/reports/day
+        log.error("summary failed: %s", e)
+        raise HTTPException(502, f"summary failed: {e}")
 
 
 @app.get("/api/{path:path}")
@@ -90,6 +103,10 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str, ptt: int = 0, v
     def event(kind: str, name: str, **fields) -> None:
         tools._spawn(tools.DMS.post("/events", json={"kind": kind, "name": name, "session_id": session_id, **fields}))
 
+    def rep_said(text: str) -> None:  # kept for the end-of-day summary (voice/summary.py classifies these)
+        if text.strip():
+            event("transcript", "rep_said", rep_id=rep_id, args_summary=text.strip())
+
     async def upstream():
         while True:
             msg = await websocket.receive()
@@ -100,6 +117,7 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str, ptt: int = 0, v
             elif msg.get("text"):
                 data = json.loads(msg["text"])
                 if data["type"] == "text":
+                    rep_said(data["text"])
                     tools.rep_turns[session_id] = tools.rep_turns.get(session_id, 0) + 1
                     queue.send_content(types.Content(role="user", parts=[types.Part(text=data["text"])]))
                 elif data["type"] == "start" and data.get("retailer_id"):  # rep tapped a shop on the beat list
@@ -123,6 +141,7 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str, ptt: int = 0, v
     tools.queues[session_id] = queue  # approval watcher speaks into the live session through this
 
     async def downstream():
+        heard: list[str] = []  # partial rep transcripts until the turn's final one
         async for ev in runner.run_live(user_id=rep_id, session_id=session_id,
                                         live_request_queue=queue, run_config=run_config(ptt, voice)):
             if ev.content and ev.content.parts:
@@ -130,12 +149,16 @@ async def ws(websocket: WebSocket, rep_id: str, session_id: str, ptt: int = 0, v
                     if p.inline_data and p.inline_data.data:
                         await websocket.send_bytes(p.inline_data.data)  # 24 kHz PCM
             if ev.input_transcription and ev.input_transcription.finished:
+                rep_said(ev.input_transcription.text or "".join(heard))
+                heard.clear()
                 tools.rep_turns[session_id] = tools.rep_turns.get(session_id, 0) + 1
                 lang = ev.input_transcription.language_code
                 if lang and lang not in langs:
                     langs.add(lang)
                     event("system", "language", args_summary=lang)
             if ev.input_transcription and ev.input_transcription.text:
+                if not ev.input_transcription.finished:
+                    heard.append(ev.input_transcription.text)
                 await send({"type": "transcript", "role": "user", "text": ev.input_transcription.text,
                             "final": bool(ev.input_transcription.finished),
                             "lang": ev.input_transcription.language_code})

@@ -75,6 +75,8 @@ uv run python scripts/voice_samples.py    # eval/voices/<voice>.wav to pick VOIC
 # voice server knobs: VOICE_NAME (Kore, default when ?voice= is absent), VAD_START (LOW|HIGH), VAD_SILENCE_MS (600)
 # rep app Settings tab: agent voice (samples in web/public/voices), noisy shop mode (hold-to-talk), noise suppression
 uv run pytest -q
+# bonus (FR-34): GET /api/summary?rep_id=|manager_id= -> voice/summary.py (gemini-3.5-flash) words DMS /reports/day
+#   facts: tags rep_said lines, rep recap (own language, spoken), shop WhatsApp text, manager brief; flags unknown numbers
 # deploy (one Cloud Run service, see Dockerfile): build, push, deploy
 docker build -t asia-south1-docker.pkg.dev/aadesh-ai-515413/aadesh/app:vN . && docker push asia-south1-docker.pkg.dev/aadesh-ai-515413/aadesh/app:vN
 gcloud run deploy aadesh --image asia-south1-docker.pkg.dev/aadesh-ai-515413/aadesh/app:vN --region asia-south1   # keeps env/SA/scaling
